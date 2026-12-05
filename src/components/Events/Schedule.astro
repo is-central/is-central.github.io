@@ -1,6 +1,12 @@
 ---
-const { entries, notesHeader, labels = {} } = Astro.props;
-const L = { timeZone: "Time zone", player: "Player", time: "Time", countdown: "Countdown", stream: "Stream", status: "Status", ...labels };
+import { STRINGS, getLocale } from "../../i18n/schedule-i18n.ts";
+
+const { entries, notesHeader, labels = {}, locale } = Astro.props;
+const urlLocale = getLocale(Astro.url.pathname, locale);
+const L = { ...STRINGS[urlLocale], ...labels };
+
+// Text from your data can be a plain string, or one per language: { en, jp, kr, ... }
+const localize = (v) => (v && typeof v === "object" ? v[urlLocale] ?? v.en : v);
 
 const PLATFORMS = {
   discord: {
@@ -27,14 +33,18 @@ const PLATFORMS = {
 
 // Sorting is done client-side — just pass entries as-is
 const hasTeams = entries.some((e) => e.team);
-const hasNotes = !!notesHeader;
+const notesTitle = localize(notesHeader);
+const hasNotes = !!notesTitle;
+
+// One grid column per visible field. Header and rows share these tracks.
+const columnCount = 5 + (hasTeams ? 1 : 0) + (hasNotes ? 1 : 0);
 
 function formatUTC(isoTime) {
   const d = new Date(isoTime);
-  return d.toLocaleString("en", {
-    month: "short", day: "numeric",
+  return d.toLocaleString(L.code, {
+    month: "short", day: "2-digit",
     hour: "2-digit", minute: "2-digit",
-    timeZone: "UTC", hour12: false,
+    timeZone: "UTC", hourCycle: "h23",
   });
 }
 
@@ -56,13 +66,13 @@ const UTC_OFFSETS = [
 ];
 ---
 
-<div class="schedule-wrap">
+<div class="schedule-wrap" lang={L.code} data-strings={JSON.stringify(L)}>
   <div class="tz-controls">
     <span class="tz-label">{L.timeZone}</span>
     <div class="tz-options">
-      <button class="tz-btn active" data-tz="local">Local</button>
-      <button class="tz-btn" data-tz="utc">UTC</button>
-      <button class="tz-btn" data-tz="custom">Custom</button>
+      <button class="tz-btn active" data-tz="local">{L.local}</button>
+      <button class="tz-btn" data-tz="utc">{L.utc}</button>
+      <button class="tz-btn" data-tz="custom">{L.custom}</button>
     </div>
     <select class="tz-select" style="display:none">
       {UTC_OFFSETS.map((o) => (
@@ -72,11 +82,11 @@ const UTC_OFFSETS = [
   </div>
 
   <div class="schedule-scroll">
-  <div class="schedule">
+  <div class="schedule" style={`--columns: ${columnCount}`}>
     <div class="schedule-head">
-      {hasTeams && <span class="col-team">Team</span>}
+      {hasTeams && <span class="col-team">{L.team}</span>}
       <span class="col-player">{L.player}</span>
-      {hasNotes && <span class="col-notes">{notesHeader}</span>}
+      {hasNotes && <span class="col-notes">{notesTitle}</span>}
       <span class="col-time" id="time-col-label" data-base={L.time}>{L.time}</span>
       <span class="col-countdown">{L.countdown}</span>
       <span class="col-platform">{L.stream}</span>
@@ -93,16 +103,18 @@ const UTC_OFFSETS = [
             data-duration={entry.duration ?? 60}
           >
             {hasTeams && (
-              <span class="col-team team-name">{entry.team ?? "—"}</span>
+              <span class="col-team team-name">
+                <span class="cell-text">{localize(entry.team) ?? "—"}</span>
+              </span>
             )}
 
             <span class="col-player">
-              <span class="player-name">{entry.player}</span>
+              <span class="player-name cell-text">{entry.player}</span>
             </span>
 
             {hasNotes && (
               <span class="col-notes notes-cell">
-                {entry.notes ?? ""}
+                <span class="cell-text">{localize(entry.notes) ?? ""}</span>
               </span>
             )}
 
@@ -119,7 +131,7 @@ const UTC_OFFSETS = [
                 entry.link ? (
                   <a href={entry.link} target="_blank" rel="noopener noreferrer"
                     class="platform-link" style={`--platform-color: ${platform.color}`}
-                    title={`Watch on ${platform.label}`}>
+                    title={L.watchOn.replace("{platform}", platform.label)}>
                     <span class="platform-icon" set:html={platform.icon} />
                     <span class="platform-label">{platform.label}</span>
                   </a>
@@ -146,6 +158,10 @@ const UTC_OFFSETS = [
 </div>
 
 <script>
+  // Text for the current language, handed over from the server-rendered markup
+  const T = JSON.parse(document.querySelector(".schedule-wrap")?.dataset.strings || "{}");
+  const fill = (text, values) => text.replace(/\{(\w)\}/g, (_, key) => values[key]);
+
   function getStatus(isoTime, durationMinutes) {
     const now   = new Date();
     const start = new Date(isoTime);
@@ -167,17 +183,17 @@ const UTC_OFFSETS = [
       const diffMin = Math.floor(diffMs / 60000);
       const diffH   = Math.floor(diffMin / 60);
       const diffD   = Math.floor(diffH / 24);
-      if (diffD >= 1)  return `in ${diffD}d ${diffH % 24}h`;
-      if (diffH >= 1)  return `in ${diffH}h ${diffMin % 60}m`;
-      return `in ${diffMin}m`;
+      if (diffD >= 1)  return fill(T.inDays, { d: diffD, h: diffH % 24 });
+      if (diffH >= 1)  return fill(T.inHours, { h: diffH, m: diffMin % 60 });
+      return fill(T.inMinutes, { m: diffMin });
     }
 
     if (status === "live") {
       const diffMs  = now - start;
       const diffMin = Math.floor(diffMs / 60000);
       const diffH   = Math.floor(diffMin / 60);
-      if (diffH >= 1) return `started ${diffH}h ${diffMin % 60}m ago`;
-      return `started ${diffMin}m ago`;
+      if (diffH >= 1) return fill(T.startedHours, { h: diffH, m: diffMin % 60 });
+      return fill(T.startedMinutes, { m: diffMin });
     }
 
     return "";
@@ -228,7 +244,7 @@ const UTC_OFFSETS = [
       if (badge) {
         badge.classList.remove("badge-live", "badge-upcoming", "badge-done");
         badge.classList.add(`badge-${status}`);
-        badge.textContent = status === "live" ? "Live" : status === "upcoming" ? "Upcoming" : "Done";
+        badge.textContent = T[status];
       }
 
       if (countdown) {
@@ -242,22 +258,21 @@ const UTC_OFFSETS = [
   applyStatuses();
 
   // ── Timezone handling ─────────────────────────────────────────────────────
-  function fmtDate(d) {
-    const month = d.toLocaleString("en", { month: "short" });
-    const day   = String(d.getDate()).padStart(2, "0");
-    const hh    = String(d.getHours()).padStart(2, "0");
-    const mm    = String(d.getMinutes()).padStart(2, "0");
-    return `${month} ${day}, ${hh}:${mm}`;
+  function fmtDate(d, timeZone) {
+    return d.toLocaleString(T.code, {
+      month: "short", day: "2-digit",
+      hour: "2-digit", minute: "2-digit",
+      hourCycle: "h23", timeZone, // undefined = the visitor's own time zone
+    });
   }
 
   function fmtOffset(d, offsetMins) {
-    const shifted = new Date(d.getTime() + offsetMins * 60000);
-    return fmtDate(new Date(shifted.toISOString().replace("Z", "")));
+    return fmtDate(new Date(d.getTime() + offsetMins * 60000), "UTC");
   }
 
   function updateTimes(mode, customOffset) {
     const label = document.getElementById("time-col-label");
-    const base = label?.dataset.base || "Time";
+    const base = label?.dataset.base || T.time;
     document.querySelectorAll(".time-cell").forEach((el) => {
       const iso = el.getAttribute("data-iso");
       if (!iso) return;
@@ -378,19 +393,33 @@ const UTC_OFFSETS = [
     overflow-x: auto;
   }
 
+  /*
+   * The whole table is a single grid, so each column is exactly as wide as its
+   * widest content (header or any row). Leftover space on wide screens is shared
+   * between the columns; when there isn't enough room, the table scrolls.
+   */
   .schedule {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), auto);
+    column-gap: 1rem;
     font-size: 0.875rem;
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--sl-color-gray-4) 35%, transparent);
-    min-width: max-content;
-    width: 100%;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .schedule-head,
+  .schedule-body,
+  .schedule-row {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
   }
 
   .schedule-head {
-    display: flex;
     align-items: center;
-    gap: 0.5rem;
     padding: 0.4rem 1rem;
     background: var(--sl-color-gray-6);
     border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-4) 40%, transparent);
@@ -401,20 +430,40 @@ const UTC_OFFSETS = [
     color: var(--sl-color-gray-2);
   }
 
-  .col-team      { flex: 1.2; min-width: 1rem; font-variant-numeric: tabular-nums; font-size: 0.8rem; white-space: nowrap; }
-  .col-player    { flex: 1.4; min-width: 1rem; font-variant-numeric: tabular-nums; font-size: 0.8rem; display: flex; align-items: center; gap: 0.4rem; }
-  .col-notes     { flex: 1.4; min-width: 1rem; font-variant-numeric: tabular-nums; font-size: 0.8rem; text-align: center; }
-  .col-time      { flex: 1.6; min-width: 1rem; font-variant-numeric: tabular-nums; font-size: 0.8rem; text-align: center; white-space: nowrap; }
-  .col-countdown { flex: 1.2; min-width: 6rem; font-variant-numeric: tabular-nums; font-size: 0.8rem; white-space: nowrap; }
-  .col-platform  { flex: 1; min-width: 3rem; font-variant-numeric: tabular-nums; font-size: 0.8rem; text-align: center; }
-  .col-status    { flex: 0 0 5.5rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8rem; text-align: center; white-space: nowrap; }
+  .col-team, .col-player, .col-notes, .col-time,
+  .col-countdown, .col-platform, .col-status {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 
-  .schedule-body { display: flex; flex-direction: column; }
+  .schedule-row > span { font-size: 0.8rem; }
+
+  .col-player    { display: flex; align-items: center; }
+  .col-notes     { text-align: center; }
+  .col-time      { text-align: center; min-width: 8.5rem; } /* steady when the UTC label changes */
+  .col-countdown { min-width: 7.5rem; }
+  .col-platform  { text-align: center; }
+  .col-status    { text-align: center; min-width: 5.5rem; }
+
+  /*
+   * Free-text cells: shown in full on one line up to a maximum width,
+   * then wrapped onto further lines (never cut off with "…").
+   */
+  .cell-text {
+    display: inline-block;
+    width: max-content;
+    max-width: var(--max-text);
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .col-team   { --max-text: 12rem; }
+  .col-player { --max-text: 14rem; }
+  .col-notes  { --max-text: 14rem; }
 
   .schedule-row {
-    display: flex;
     align-items: center;
-    gap: 0.5rem;
     padding: 0.6rem 1rem;
     margin: 0;
     line-height: 1;
@@ -433,38 +482,26 @@ const UTC_OFFSETS = [
   .row-done { opacity: 0.55; }
 
   .team-name {
-    font-size: 0.8rem;
     font-weight: 600;
     color: var(--sl-color-gray-2);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .player-name {
     font-weight: 600;
     color: var(--sl-color-white);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
-  .notes-cell {
+  .schedule-row > .notes-cell {
     font-size: 0.78rem;
     color: var(--sl-color-gray-3);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
-  .countdown-cell {
+  .schedule-row > .countdown-cell {
     font-size: 0.75rem;
     color: var(--sl-color-gray-3);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
 
-  .row-live .countdown-cell { color: color-mix(in srgb, #4ade80 70%, var(--sl-color-gray-3)); }
+  .schedule-row.row-live > .countdown-cell { color: color-mix(in srgb, #4ade80 70%, var(--sl-color-gray-3)); }
 
   .platform-link,
   .platform-static {
