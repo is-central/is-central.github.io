@@ -89,3 +89,6 @@ lt|Quester in Frozen Moments|2026-06-22|2026-07-06|Perfumer the Distilled, Spuri
 lim|Ashes to Ashes, Ages on Ages|2026-07-16|2026-07-30|Ch'en the Dawnstreak, Chongyue, Shu, Taraxacum, Yu, Wang
 lt|By My Rules|2026-08-13|2026-08-27|Bellone, Ripresa, Snow Hunter
 lt|Rage of the Many|2026-09-16|2026-09-30|Zima the Raging Tide, Ukusik, Kazemaru
+lim|Sealed With Time|2026-10-14|2026-10-28|Closure, Crackborne, Exusiai the New Covenant, Kal'tsit Esperanta, Lappland the Decadenza, Wiš'adel
+link|Hunters of the Umbral Wilds|2026-11-16|2026-11-30|Violet Mizutsune Orchid, Zinogre S Catapult
+link|Sharpened by Flame Rerun|2026-11-30|2026-12-14|Kirin R Yato, Rathalos S Noir Corne

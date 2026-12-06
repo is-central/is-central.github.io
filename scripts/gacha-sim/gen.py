@@ -19,7 +19,8 @@ RAR = {'TIER_3': 3, 'TIER_4': 4, 'TIER_5': 5, 'TIER_6': 6}
 
 # Operators newer than the EN data mirror: wiki name -> CN character id (rarity/class come from the CN table)
 MANUAL = {
- 'Bellone': 'char_4037_demetr', 'Cairn': 'char_4214_cairn', "Ch'en the Dawnstreak": 'char_1050_chen3',
+ 'Bellone': 'char_4037_demetr', 'Closure': 'char_4228_closur', 'Crackborne': 'char_4225_tanya',
+ "Kal'tsit Esperanta": 'char_1052_kalts2', 'Violet Mizutsune Orchid': 'char_1048_orchd2', 'Zinogre S Catapult': 'char_1049_catap2', 'Cairn': 'char_4214_cairn', "Ch'en the Dawnstreak": 'char_1050_chen3',
  'Haruka': 'char_4202_haruka', 'Hoshiguma the Breacher': 'char_1044_hsgma2', 'Kichisei': 'char_4203_kichi',
  'Leizi the Thunderbringer': 'char_1043_leizi2', 'Mantra': 'char_4204_mantra', 'Mutsumi Wakaba': 'char_4183_mortis',
  'Nasti': 'char_4212_nasti', 'Perfumer the Distilled': 'char_1022_flwr2', 'Pramanix the Prerita': 'char_1046_sbell2',
@@ -79,19 +80,6 @@ for t, name, s, e, oplist in rows:
         first_seen[cid] = min(first_seen.get(cid, s), s)
     b = {'id': re.sub(r'[^a-z0-9]+', '-', f'{s}-{name}'.lower()).strip('-'), 'name': name, 'type': t,
          'start': s, 'end': e, 'ops': ids}
-    # tie to game data
-    sd = dt.date.fromisoformat(s)
-    gp = None
-    for d in (0, -1, 1):
-        for x in gamepool.get(sd + dt.timedelta(days=d), []):
-            if x['gachaPoolId'].startswith(('NORM', 'SINGLE', 'LIMITED', 'LINKAGE')) and not x['gachaPoolName'].startswith(('Joint', 'Rare')):
-                gp = gp or x
-    # Focused Selection (150-pull rate-up guarantee) applies to Limited-Time banners from "As In My Adumbration" on
-    b['focused'] = (t == 'lt' and s >= '2023-10-24')
-    if gp:
-        assert b['focused'] == (gp.get('guaranteeName') == 'Focused Selection'), name
-    if t == 'link':
-        b['guarantee'] = (gp or {}).get('linkageParam', {}) and (gp['linkageParam'] or {}).get('guaranteeTarget6Count') or 120
     banners.append(b)
 
 # ---------- limited ops from release page
@@ -164,26 +152,53 @@ for b in banners:
     for cid in b['ops']:
         assert ops[cid]['a'] <= b['start'], (b['name'], cid, ops[cid]['a'])
 
-# ---------- split ops per rarity; limited banners: primary 6* guess
+# ---------- split ops per rarity
 for b in banners:
     b['up6'] = [c for c in b['ops'] if ops[c]['r'] == 6]
     b['up5'] = [c for c in b['ops'] if ops[c]['r'] == 5]
     b['up4'] = [c for c in b['ops'] if ops[c]['r'] == 4]
     del b['ops']
+
+SERIES = {}
+for s_, names_ in (
+    ('cel', ["Exusiai the New Covenant", "Kal'tsit Esperanta", 'Lappland the Decadenza', 'Muelsyse', 'Nearl the Radiant Knight',
+             'Rosmontis', 'SilverAsh the Reignfrost', 'Skadi the Corrupting Heart', 'Specter the Unchained',
+             'Texas the Omertosa', 'Virtuosa', 'W', "Wiš'adel"]),
+    ('fes', ['Chongyue', 'Dusk', 'Ling', 'Nian', 'Shu', 'Wang', 'Yu']),
+    ('car', ["Ch'en the Holungday", 'Eyjafjalla the Hvít Aska', 'Gavial the Invincible', 'Hoshiguma the Breacher', 'Pepe']),
+):
+    for n_ in names_:
+        SERIES[byname[n_.lower()]] = s_
+
+for b in banners:
     if b['type'] == 'lim':
-        lim6 = [c for c in b['up6'] if ops[c]['l'] and first_seen[c] == b['start']]
-        new6 = [c for c in b['up6'] if first_seen[c] == b['start']]
-        b['primary'] = new6
-        b['limited6'] = lim6
+        b['primary'] = [c for c in b['up6'] if first_seen[c] == b['start']]
+        b['series'] = next(SERIES[c] for c in b['primary'] + b['up6'] if c in SERIES)
+
+# limited 6* of the same series that can show up as non-rate-up. Celebration limiteds return after one full Celebration
+# banner has passed (W excepted); Festival and Carnival limiteds from the next banner of their series.
+lim_banners = [b for b in banners if b['type'] == 'lim']
+for b in lim_banners:
+    k = [x['id'] for x in lim_banners if x['series'] == b['series']].index(b['id'])
+    same = [x for x in lim_banners if x['series'] == b['series']]
+    pool = []
+    for cid, s_ in SERIES.items():
+        if s_ != b['series'] or cid not in ops or cid in b['up6'] or ops[cid]['a'] > b['start']:
+            continue
+        debut = next((i for i, x in enumerate(same) if cid in x['primary']), None)
+        gap = 1 if (s_ != 'cel' or ops[cid]['n'] == 'W') else 2
+        if debut is None or k - debut >= gap:
+            pool.append(cid)
+    b['lpool'] = pool
 
 json.dump({'banners': banners, 'ops': ops}, open(outjson, 'w'), ensure_ascii=False, separators=(',', ':'))
 
 print('banners', len(banners), 'ops', len(ops))
 for b in banners:
-    if b['type'] == 'lim':
-        print(b['name'], '| primary:', [ops[c]['n'] for c in b['primary']], '| limited:', [ops[c]['n'] for c in b['limited6']], '| up6:', [ops[c]['n'] for c in b['up6']])
-    elif not b['up6'] or b['type'] == 'link':
-        print(b['type'], b['name'], 'up6', [ops[c]['n'] for c in b['up6']], 'up5', [ops[c]['n'] for c in b['up5']], b.get('guarantee'))
+    if not b['up6']:
+        print('no rate-up 6*:', b['name'])
+    if b['type'] == 'lim' and len(b['primary']) != 2:
+        print('limited banner without 2 primaries:', b['name'], [ops[c]['n'] for c in b['primary']])
 
 # ---------- images
 if imgdir:

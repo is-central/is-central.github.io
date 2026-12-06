@@ -3,11 +3,10 @@
 
 <div id="gs" class="gs not-content">
   <div class="gs-wallet" aria-live="polite">
-    <img class="gs-ico" src="/gacha-sim/orundum.webp" alt="" width="20" height="20" />
-    <span class="gs-orundum-label">Orundum</span>
-    <strong class="gs-balance gs-bal">0</strong>
-    <button type="button" class="gs-btn gs-small" data-add="6000">+6,000</button>
-    <button type="button" class="gs-btn gs-small" data-add="60000">+60,000</button>
+    <span class="gs-wallet-label">Balance</span>
+    <strong class="gs-balance gs-bal">$0</strong>
+    <button type="button" class="gs-btn gs-small" data-add="100">+$100</button>
+    <button type="button" class="gs-btn gs-small" data-add="1000">+$1,000</button>
     <button type="button" class="gs-btn gs-small gs-ghost" id="gs-reset">Reset everything</button>
   </div>
 
@@ -42,9 +41,9 @@
       <div class="gs-bar">
         <p id="gs-msg" class="gs-msg" role="status"></p>
         <div class="gs-actions">
-          <span class="gs-bar-bal"><small>Orundum</small><strong class="gs-barnum"><img class="gs-ico" src="/gacha-sim/orundum.webp" alt="" width="20" height="20" /><span class="gs-bal">0</span></strong></span>
-          <button type="button" class="gs-btn gs-primary" id="gs-pull1">Headhunt ×1<span><img class="gs-ico" src="/gacha-sim/orundum.webp" alt="" width="20" height="20" />600</span></button>
-          <button type="button" class="gs-btn gs-primary" id="gs-pull10">Headhunt ×10<span><img class="gs-ico" src="/gacha-sim/orundum.webp" alt="" width="20" height="20" />6,000</span></button>
+          <span class="gs-bar-bal"><small>Balance</small><strong class="gs-barnum"><span class="gs-bal">$0</span></strong></span>
+          <button type="button" class="gs-btn gs-primary" id="gs-pull1">Headhunt ×1<span>$10</span></button>
+          <button type="button" class="gs-btn gs-primary" id="gs-pull10">Headhunt ×10<span>$100</span></button>
         </div>
       </div>
     </section>
@@ -64,8 +63,9 @@
   </div>
 
   <p class="gs-sources">
-    Banner schedule, rate-up lists and rules: <a href="https://arknights.wiki.gg/wiki/Headhunting/Banners" rel="noopener">Arknights Wiki</a>
-    and the game's own EN data tables. Operators the game does not list per banner (the non-rate-up share) are
+    Banner schedule and rate-up lists: <a href="https://arknights.wiki.gg/wiki/Headhunting/Banners" rel="noopener">Arknights Wiki</a>
+    and the game's own EN data tables. This is a for-fun simulator with its own simplified rules: identical odds on
+    every banner and no pity. Operators the game does not list per banner (the non-rate-up share) are
     reconstructed from release dates, so those pools are close approximations. Arknights and all operator art are
     © Hypergryph / Yostar.
   </p>
@@ -74,14 +74,14 @@
 <script>
   import raw from './data.json';
   import {
-    pullOnce, newSave, bannerState, pityState, rate6, baseOdds, seriesKey,
-    COST, SPARK_6, SPARK_5, FOCUSED_AFTER, SOFT_PITY_START,
+    pullOnce, newSave, bannerState, baseOdds,
+    COST, BASE6, BASE5, BASE4, BASE3, UP6, UP5, UP4, LIM_PRIMARY, LIM_SECONDARY_WEIGHT,
   } from './engine';
   import type { Banner, Data, Save } from './engine';
 
   const D = raw as unknown as Data;
-  const KEY = 'is-central-gacha-sim-v1';
-  const START_BALANCE = 6000;
+  const KEY = 'is-central-gacha-sim-v2';
+  const START_BALANCE = 100;
   const TYPE_LABEL: Record<string, string> = { lt: 'Limited-Time', lim: 'Limited', link: 'Crossover' };
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -109,10 +109,10 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { }
   }
 
-  const MAX_GIFT = 10_000_000;
+  const MAX_GIFT = 100_000;
   let gift = 0;
   function readGift(): number {
-    const m = /(?:^#|&)o=(\d{1,8})(?:&|$)/.exec(location.hash);
+    const m = /(?:^#|&)d=(\d{1,8})(?:&|$)/.exec(location.hash);
     if (!m) return 0;
     history.replaceState(null, '', location.pathname + location.search);
     const n = Number(m[1]);
@@ -123,6 +123,7 @@
   document.body.appendChild($('gs-overlay'));
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
   const fmt = (n: number) => n.toLocaleString('en-US');
+  const usd = (n: number) => '$' + fmt(n);
   const img = (id: string) => `/gacha-sim/ops/${id}.webp`;
   const stars = (r: number) => '★'.repeat(r);
   const banner = () => D.banners.find((b) => b.id === state.selected)!;
@@ -167,23 +168,15 @@
     </li>`;
   }
 
+  const pct = (x: number) => `${+(x * 100).toFixed(2)}%`;
   function rulesFor(b: Banner): string[] {
-    const r: string[] = [
-      'Base rates: 6★ 2%, 5★ 8%, 4★ 50%, 3★ 40%. After 50 pulls without a 6★ the 6★ rate rises by 2% each pull.',
-      'At least one 5★ or higher is guaranteed in every 10 pulls.',
+    const r = [
+      `Every banner uses the same base odds: 6★ ${pct(BASE6)}, 5★ ${pct(BASE5)}, 4★ ${pct(BASE4)}, 3★ ${pct(BASE3)} on every pull.`,
+      b.type === 'lim'
+        ? `Limited banner: the two new 6★ share ${pct(LIM_PRIMARY)} of 6★ pulls (${pct(LIM_PRIMARY / 2)} each); the other ${pct(1 - LIM_PRIMARY)} goes to older operators, with the older featured limited 6★ at ${LIM_SECONDARY_WEIGHT}× the rate of the rest. Only limited operators of the same series (Celebration, Festival or Carnival) can appear in it. Rate-up 5★ take ${pct(UP5)} of 5★ pulls and rate-up 4★ ${pct(UP4)} of 4★ pulls.`
+        : `Rate-up operators take ${pct(UP6)} of 6★ pulls, ${pct(UP5)} of 5★ pulls and ${pct(UP4)} of 4★ pulls, split evenly; the rest comes from the general pool.`,
+      'No pity of any kind: no rising 6★ rate, no guaranteed 5★ in ten pulls, no focused selection, crossover guarantee or Data Contracts. Every pull is independent.',
     ];
-    if (b.type === 'lt') {
-      r.push('Pity carries over between Limited-Time banners.');
-      if (b.up6.length) r.push('Rate-up 6★ share 50% of all 6★ pulls.');
-      if (b.focused) r.push(`Focused Selection: the first 6★ after ${FOCUSED_AFTER} pulls on this banner is the rate-up 6★ (once).`);
-    } else if (b.type === 'lim') {
-      r.push('Pity is tracked separately for this banner.');
-      r.push('The two new 6★ share 70% of 6★ pulls (35% each); the other 30% goes to other operators, with the remaining featured 6★ weighted ×5.');
-      r.push(`Each pull earns 1 Headhunting Data Contract: ${SPARK_6} buy the limited 6★, ${SPARK_5} buy the rate-up 5★.`);
-    } else {
-      r.push('Pity is tracked separately for this banner.');
-      r.push(`Crossover guarantee: the rate-up 6★ is guaranteed by pull ${b.guarantee ?? 120}. Rate-up 6★ share 50% of 6★ pulls.`);
-    }
     return r;
   }
 
@@ -213,39 +206,17 @@
   function renderStats() {
     const b = banner();
     const s = state.save;
-    const pity = pityState(s, b);
     const bs = bannerState(s, b);
     const t = s.totals;
-    const next6 = (rate6(pity.s6) * 100).toFixed(0);
-    let extra = '';
-    if (b.type === 'lt' && b.focused) {
-      extra = `<li>Focused Selection: ${bs.focusedDone ? 'used' : `${Math.min(bs.pulls, FOCUSED_AFTER)}/${FOCUSED_AFTER} pulls`}</li>`;
-    }
-    if (b.type === 'link') {
-      extra = `<li>Rate-up 6★ guarantee: ${bs.targetDone ? 'obtained' : `${Math.min(bs.pulls, b.guarantee ?? 120)}/${b.guarantee ?? 120} pulls`}</li>`;
-    }
-    let spark = '';
-    if (b.type === 'lim') {
-      const l6 = b.limited6?.[0];
-      const f5 = b.up5[0];
-      spark = `<div class="gs-spark"><strong>Data Contracts: ${bs.contracts}</strong>
-        ${l6 ? `<button type="button" class="gs-btn gs-small" data-exchange="${l6}" data-cost="${SPARK_6}" ${bs.contracts >= SPARK_6 ? '' : 'disabled'}>${SPARK_6} → ${esc(D.ops[l6].n)}</button>` : ''}
-        ${f5 ? `<button type="button" class="gs-btn gs-small" data-exchange="${f5}" data-cost="${SPARK_5}" ${bs.contracts >= SPARK_5 ? '' : 'disabled'}>${SPARK_5} → ${esc(D.ops[f5].n)}</button>` : ''}
-      </div>`;
-    }
     const log = state.log.length ? `<h3 class="gs-h">Recent 6★</h3><ol class="gs-log">${state.log.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>` : '';
     $('gs-stats').innerHTML = `
       <h3 class="gs-h">This banner</h3>
       <ul class="gs-statlist">
         <li>Pulls here: ${bs.pulls}</li>
-        <li>Pulls since last 6★ (${b.type === 'lt' ? 'shared by Limited-Time banners' : 'this banner'}): ${pity.s6}${pity.s6 >= SOFT_PITY_START ? ' (soft pity)' : ''}</li>
-        <li>Current 6★ rate: ${next6}%</li>
-        ${extra}
       </ul>
-      ${spark}
       <h3 class="gs-h">All banners</h3>
       <ul class="gs-statlist">
-        <li>Total pulls: ${fmt(t.pulls)} · Orundum spent: ${fmt(t.spent)}</li>
+        <li>Total pulls: ${fmt(t.pulls)} · Spent: ${usd(t.spent)}</li>
         <li><span class="r6t">6★ ${t.r6}</span> · <span class="r5t">5★ ${t.r5}</span> · <span class="r4t">4★ ${t.r4}</span> · <span class="r3t">3★ ${t.r3}</span></li>
         <li>Operators collected: ${s.owned.length}</li>
       </ul>
@@ -255,7 +226,7 @@
   }
 
   function setBal() {
-    document.querySelectorAll('.gs-bal').forEach((e) => (e.textContent = fmt(state.save.balance)));
+    document.querySelectorAll('.gs-bal').forEach((e) => (e.textContent = usd(state.save.balance)));
   }
 
   function setMsg(t: string) {
@@ -267,7 +238,7 @@
     const s = state.save;
     const cost = COST * n;
     if (s.balance < cost) {
-      setMsg(`Not enough Orundum: ${n === 1 ? 'a single' : 'a ten-roll'} headhunt costs ${fmt(cost)} and you have ${fmt(s.balance)}. Use the +6,000 / +60,000 buttons to top up.`);
+      setMsg(`Not enough money: ${n === 1 ? 'a single' : 'a ten-roll'} headhunt costs ${usd(cost)} and you have ${usd(s.balance)}. Use the +$100 / +$1,000 buttons to top up.`);
       return;
     }
     setMsg('');
@@ -289,18 +260,6 @@
     state.log = state.log.slice(0, 30);
     persist();
     showResults(out, 'Headhunting Results');
-    renderStats();
-  }
-
-  function exchange(id: string, cost: number) {
-    const b = banner();
-    const bs = bannerState(state.save, b);
-    if (bs.contracts < cost) return;
-    bs.contracts -= cost;
-    const had = state.save.owned.includes(id);
-    if (!had) state.save.owned.push(id);
-    persist();
-    showResults([{ id, r: D.ops[id].r, isNew: !had }], 'Data Contract Exchange');
     renderStats();
   }
 
@@ -352,8 +311,6 @@
       $('gs-gift').hidden = true;
       persist();
       setBal();
-    } else if (t.dataset.exchange) {
-      exchange(t.dataset.exchange, Number(t.dataset.cost));
     } else if (t.id === 'gs-pull1' || t.id === 'gs-ov-again1') {
       closeResults();
       doPull(1);
@@ -365,7 +322,7 @@
     } else if (t.id === 'gs-skip') {
       $('gs-overlay').classList.add('skip');
     } else if (t.id === 'gs-reset') {
-      if (confirm('Reset your Orundum, pity and collection on this device?')) {
+      if (confirm('Reset your balance and collection on this device?')) {
         state = { save: newSave(START_BALANCE), log: [], selected: state.selected };
         persist();
         setMsg('');
@@ -386,7 +343,7 @@
     let hadSave = false;
     try { hadSave = localStorage.getItem(KEY) !== null; } catch { }
     if (hadSave) {
-      $('gs-gift-text').textContent = `This link offers ${fmt(gift)} Orundum. You already have a save (${fmt(state.save.balance)} Orundum).`;
+      $('gs-gift-text').textContent = `This link offers ${usd(gift)}. You already have a save (${usd(state.save.balance)}).`;
       $('gs-gift').hidden = false;
     } else {
       state.save.balance = gift;
@@ -415,10 +372,8 @@
   .gs :where(h2, h3, p, ul, ol) { margin: 0; }
   .gs :where(ul, ol) { padding: 0; }
   .gs-sources { color: var(--gs-dim); font-size: 0.85rem; }
-  .gs-ico { width: 1.3em; height: 1.3em; flex: none; vertical-align: middle; }
   .gs-barnum { display: inline-flex; align-items: center; gap: 0.3rem; }
   .gs-primary span { display: inline-flex; align-items: center; gap: 0.25rem; }
-  .gs-primary .gs-ico { width: 1.15rem; height: 1.15rem; }
   .gs-sources { margin-top: 1.5rem; }
 
   .gs-wallet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; padding: 0.5rem 0.8rem; border: 1px solid var(--gs-line); border-radius: 8px; background: var(--gs-bg); }
@@ -464,7 +419,6 @@
   .gs-statlist { list-style: none; margin: 0; }
   .gs-statlist li { margin: 0.1rem 0; }
   .r6t { color: var(--gs-r6); font-weight: 700; } .r5t { color: var(--gs-r5); font-weight: 700; } .r4t { color: var(--gs-r4); font-weight: 700; } .r3t { color: var(--gs-r3); font-weight: 700; }
-  .gs-spark { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
   .gs-log { margin: 0 0 0 1.4rem; font-size: 0.85rem; }
 
   .gs-bar { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: 0.5rem 0 max(0.5rem, env(safe-area-inset-bottom)); background: var(--sl-color-bg, #0f1013); box-shadow: -1rem 0 0 var(--sl-color-bg, #0f1013), 1rem 0 0 var(--sl-color-bg, #0f1013); border-top: 1px solid var(--gs-line); }
