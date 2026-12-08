@@ -1,0 +1,150 @@
+---
+title: Sui's Mahjong Houseのプレイヤー
+description: Meet the teams taking part in Sui's Mahjong House.
+tableOfContents: false
+---
+
+export const showNumbers = false;
+
+export const discordNames = {
+"Sakiko's Torture Chamber": ["ramon_remata","lurkcastlee","mindh4cker"],
+"hou's fat ass": ["hungerybalgor","speed.of.light.","misshxkari"],
+"Co-Tree Braincells Left": ["MoonlightSNT","JustKong","KoriKurimu"],
+"Shuo me the money": ["stertsl","Koo8384","no_pay_intern"],
+"sten's mahjong addiction": ["hiiro1732","d1sgraceee","qqsten"],
+"Overdependant Luck": ["meep3596","gigi.murin.fan","grape0"],
+"We're In Big Debt": ["bl4kep","natsukoii_","xzephs"],
+"Lemuen's Luxury Milk Stand": ["rainvaporeon","ryo_gunhildr_251","mapleofthelake"],
+"Bingo Bonge Basslinelovers": ["arknp23","nightedge_2709","asnasdh"],
+"Mr. No Bean": ["penguin_0547","notjan_.","ooftown"],
+"KYS": ["@aoyama5120","@beeegnerd","@kz_kitsune_dc"],
+"Gloriana": ["Darderion","Aizeroth","lukas05125"],
+"Swimsuit Haters": ["polymer1281","kevthink","Baittomeuser"],
+"Chuuni Pride": ["ourple0908","april_cloudless","johnnyak47"],
+'"See the Light"': ["natu","Saba.","黒…"],
+"Sentinel Searchers": ["Halca","Aeph","Boost4u"],
+"The Best of Tomorrow": ["fioru__","uraharacrimson","justmorbnika"],
+"쉐이야 그 주화 봐봐 (Sui, look at that Tongbao)": ["yeonhwa__.","hijkstuv","drataniar"],
+"ポン！チー！カン！": ["martahays","dice_is_ecid","air6798"],
+"Post Morpheus until mods get involved": ["ak_mm12","mayonachi","pknine"],
+"Yuri’s ex": ["Willy108(known as 3366)","Celeryi","star_grubber"],
+"love is all": ["piaomiao0180","tyyzccb","aitx0412"],
+"Team KFY": ["Kat","Frost","yournicknm"],
+"Tourist Squad": ["ferelli","Tenebris (ricorn)","1.w.o.w.1"],
+"typical casual players": ["mmiwa","sleepknights","sweet_bitter1701"],
+};
+
+export function normalizedName(name) {
+  return name.replace(/#\d+$/, '').toLocaleLowerCase().replace(/[^\p{L}]/gu, '');
+}
+export function namesDiffer(gameName, discordName) {
+  const a = normalizedName(gameName), b = normalizedName(discordName);
+  if (!a || !b || a === b || (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a)))) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 0; i < a.length; i++) {
+    const next = [i + 1];
+    for (let j = 0; j < b.length; j++) next.push(Math.min(next[j] + 1, prev[j + 1] + 1, prev[j] + (a[i] === b[j] ? 0 : 1)));
+    prev = next;
+  }
+  return prev[b.length] / Math.max(a.length, b.length) > 0.35;
+}
+export function displayName(player, discordName) {
+  const name = showNumbers ? player[0] : player[0].replace(/#\d+$/, '');
+  return discordName && namesDiffer(player[0], discordName) ? `${name} / ${discordName}` : name;
+}
+
+export const teams = [
+["Sakiko's Torture Chamber",["ramonR#3464","sakichan is moe and I want to bully her"],["SkyTearS#5252",""],["MindH4cker#8659","MahJohn IS6"]],
+["hou's fat ass",["Lasvossal#9807","I like Vendela"],["light#7438","the art channel was not a mistake"],["Vendela#6977","i got a crippling addiction to gacha games or something"]],
+["Co-Tree Braincells Left",["Roselia#1874","*I didn't asked him, sorry*"],["JustKong#5744","No thought, head empty"],["KoriKurimu#1058","Strategy, Just on-the-spot problem solving with zero planning."]],
+["Shuo me the money",["ster#5161",""],["Koo#1739","I am noob"],["Martin#0900","wage war against the entire tournament"]],
+["sten's mahjong addiction",["DemonLemon#4008","got forced to play by the team leader"],["D1SGRACEEE#0589","sten kidnap this player from somewhere"],["sten#7947","drunk"]],
+["Overdependant Luck",["Meep#1196","Most delusional coping goldenglow fan in NA"],["techuu#0068","A 7 year old we picked up off the streets"],["grap#3445","An Arknights fanartist and Suibling lover"]],
+["We're In Big Debt",["LAurentINna#3514","Unpopular scammer"],["Natsukoi#8522","Fraud ass larper"],["Zephs#4458","I sleep"]],
+["Lemuen's Luxury Milk Stand",["Rain#0770","raidian solo proxy one trick"],["Ryo#9586","Andreanana - Certified Girlkisser"],["枫#3565","D-list AKtuber"]],
+["Bingo Bonge Basslinelovers",["ArKNP23#4410","Metalgear Rising professional, knows how to line it up"],["NightEdge#5969","abandoned account"],["Azen#2466","I love Lappland but converted to Bassline"]],
+["Mr. No Bean",["NiceshotMate#8937","Penguin"],["Celestia#5170","Jan"],["Celestia#5170","ooftown"]],
+["KYS",["Ikeda#7903","competitive racer"],["Ixalia#3306","questionable gymbro"],["DegenPlapper#0388","chronic weeb"]],
+["Gloriana",["めいせいのおう#2790","Faust knows all outcomes; Contessa always wins; Our team's Blue Box shall not be conquered! (Minor leaks are within expectations)"],["Aizeroth#9504","I like breach squads and have never done wage war"],["Lukas#3773","90% larp and 10% actual practice is basically all the preparation I have when it comes to IS6"]],
+["Swimsuit Haters",["polymer#6737","Check out Team FUK's clear of end2a on Bait's youtube channel!"],["Bait#0869","hi I’m getting carried :D"],["MesYukei#7862","Say NO to time limits"]],
+["Chuuni Pride",["Ourple#0908","Just want to do well to help promote my IS6 guide"],["四月#1662","the sword"],["Johnny#2755","If I don't wield the sword, I can't protect you. If I keep wielding the sword, I can't embrace you."]],
+['"See the Light"',["natu#9382","This is my first time participating in the tournament. I want to demonstrate a consistent performance."],["Sabamaru#5122","I am just a fish"],["黒#2873","I hate Leisures.\nI love Scout.\nCan you listen？Sui’s garden."]],
+["Sentinel Searchers",["Halca#0350","Time to troll 😭"],["Aeph#4030","the player thats about to take every good draft and die 🤤"],["Boost4u#7074","Are there any horn mains left? 🫠 (<- Probably some emote from Discord like KoGiHot)"]],
+["The Best of Tomorrow",["Fiol#3551",Array(78).fill('Saki').join(' ')],["askindezt#4531","Light was the meaning to everything"],["Jlcm10000#6907","Bait please use thorns in a no relic run"]],
+["쉐이야 그 주화 봐봐 (Sui, look at that Tongbao)",["망각의그림자#9005","레이퀘스트도추가해주세요제발요\n(PleaseaddRaybiasbonusplease!)"],["Hijkstuv#6619","대한민국 군인은 과연 계원에서 살아남을 수 있을 것인가\n(Can a ROK army be able to survive in a Sui's garden)"],["Drataniar#3810","서리별과 레드를 좋아하는데 서리별은 아직 안 나온 관계로 레드와 함께 계원을 탐험하겠습니다!\n(I like Frostnova and Red, but since Frostnova hasn't been playable yet, I'm going to explore Sui's garden with Red!)"]],
+["ポン！チー！カン！",["Hays#0413","三色同刻、大好き！"],["LuckyDice#8575","「ポン！チー！カン！」の「チー」を担当しています。かわいいチームメンバーたちと一緒に挑戦します。"],["Glukhar#1195","役満狙って頑張ります！！"]],
+["Post Morpheus until mods get involved",["mm12#1562","newbie is6 player trying to challenge a tourney"],["Mayonachi#6599","Koyori"],["pedked#1782","goat"]],
+["Yuri’s ex",["aritre#8970",'Hello, I\'m 3366. It is pronounced "3366". I look forward to participating in SMH 🏃‍♂️‍➡️.'],["Unlvck#1787","melkweg childs pacifist palmer fuchs norris nauls bennings drake saber blair mcready"],["靥#2428","I’m Star or Grubbie\n\nFeel free to send yuri in dms"]],
+["love is all",["奈奈#5770","love is all"],["沧吟星海#2970","love is all"],["杨颜#7597","love is all"]],
+["Team KFY",["Kat#1658",""],["Frost#918458",""],["yournicknm#3822",""]],
+["Tourist Squad",["Ferelli#6636","Just a 4 star player in a 6 star world, trying to get off Mr. Sui's Wild Ride"],["Tenebris#6510","Washed player, logos and ethan are my GOATs"],["Popcorn#1892","Mmm... popcorn."]],
+["typical casual players",["M#0398",""],["MesYukei#2864",""],["ILuvCuteElfGirls#1998",""]],
+].sort((a, b) =>
+  a[0].replace(/[<>]/g, '').localeCompare(b[0].replace(/[<>]/g, ''), undefined, { sensitivity: 'base' })
+);
+
+<div className="back-button-container"><a href="/events/jp/suis-mahjong-house/overview/" className="back-button"><span className="back-arrow">←</span><span className="back-text">Back to Tournament page</span></a></div>
+
+<div className="player-directory">
+  <div className="directory-heading">
+    <span className="directory-eyebrow">SUI'S MAHJONG HOUSE · 予備フェーズ</span><h2>チーム</h2>
+    <p>この世界の中には、麻雀プレイヤーと呼ばれる者が存在する...</p>
+  </div>
+  <label className="directory-search">検索<input id="team-search" type="search" placeholder="チーム・プレイヤー" autoComplete="off" /></label>
+  <p id="team-count" className="team-count" aria-live="polite">全25チーム</p>
+  <div className="team-list">
+    {teams.map(([team, ...players], index) => <details className="team-card" data-search={[team, ...players.flatMap((player, i) => [player[0], discordNames[team]?.[i] ?? ''])].join(' ').toLowerCase()}><summary><span className="team-tile">{String(index + 1).padStart(2, '0')}</span><span className="team-summary"><span className="team-name">{team}</span><span className="team-players">{players.map((player, i) => displayName(player, discordNames[team]?.[i])).join(' · ')}</span></span><span className="team-toggle" aria-hidden="true">+</span></summary><div className="player-grid">{players.map((player, i) => <article className="player-card"><span className="player-number">プレイヤー 0{i + 1}</span><h3>{displayName(player, discordNames[team]?.[i])}</h3>{player[1] ? <p>{player[1]}</p> : <p className="no-intro">No introduction provided.</p>}</article>)}</div></details>)}
+  </div>
+  <p id="no-teams" hidden>それがわからない...まちがったか?</p>
+</div>
+
+<style>{`
+.player-directory { max-width: 860px; margin: 2rem auto; }
+.directory-heading { padding: 1.65rem; border: 1px solid color-mix(in srgb, #ec407a 35%, var(--sl-color-gray-5)); border-radius: 14px; background: linear-gradient(125deg, color-mix(in srgb, #ec407a 13%, var(--sl-color-bg)), var(--sl-color-bg)); }
+.directory-heading h2 { margin: .45rem 0 0; font-size: 1.9rem; border: 0; padding: 0; }
+.directory-heading p { margin: .5rem 0 0; color: var(--sl-color-gray-2); }
+.directory-eyebrow,.player-number { color: #ec6b9b; font-size: .7rem; font-weight: 750; letter-spacing: .12em; }
+.directory-search { display: block; margin-top: 1.5rem; color: var(--sl-color-gray-2); font-weight: 600; font-size: .85rem; }
+.directory-search input { display: block; width: 100%; margin-top: .4rem; border: 1px solid var(--sl-color-gray-5); border-radius: 9px; background: var(--sl-color-bg); color: var(--sl-color-text); padding: .7rem .85rem; font: inherit; }
+.directory-search input:focus { outline: 2px solid #ec407a; outline-offset: 2px; }
+.team-count { margin: .75rem 0; color: var(--sl-color-gray-3); font-size: .8rem; }
+.team-list { display: grid; gap: .65rem; }
+.team-card { margin: 0; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; background: var(--sl-color-bg-nav); overflow: hidden; }
+.team-card[open] { border-color: color-mix(in srgb, #ec407a 60%, var(--sl-color-gray-5)); }
+.team-card summary { display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem; cursor: pointer; list-style: none; }
+.team-card summary::-webkit-details-marker { display:none; }
+.team-card summary:focus-visible { outline: 2px solid #ec407a; outline-offset: -3px; }
+.team-tile { display:grid; place-items:center; width:2.6rem; height:3rem; flex-shrink:0; border-radius:6px; border:1px solid #ec6b9b; box-shadow:inset 0 -3px 0 color-mix(in srgb, #ec407a 30%, transparent); color:#ec6b9b; font-weight:800; }
+.team-summary { display: flex; flex:1; min-width:0; flex-direction:column; gap:.2rem; }
+.team-name { color:var(--sl-color-white); font-size:1.04rem; font-weight:700; overflow-wrap:anywhere; }
+.team-players { color:var(--sl-color-gray-3); font-size:.8rem; overflow-wrap:anywhere; }
+.team-toggle { color:#ec6b9b; font-size:1.5rem; line-height:1; }
+.team-card[open] .team-toggle { transform:rotate(45deg); }
+.player-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; padding:0 1rem 1rem; }
+.player-card { min-width:0; padding:1rem; border:1px solid var(--sl-color-gray-5); border-radius:9px; background:var(--sl-color-bg); }
+.player-card h3 { margin:.35rem 0 .6rem; font-size:1rem; overflow-wrap:anywhere; }
+.player-card p { margin:0; color:var(--sl-color-gray-2); font-size:.88rem; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.player-card .no-intro { color:var(--sl-color-gray-3); font-style:italic; }
+@media (max-width: 650px) { .player-grid { grid-template-columns:1fr; } .team-card summary { gap:.7rem; } .directory-heading { padding:1.15rem; } }
+`}</style>
+
+<script is:inline>{`
+(() => {
+  const input = document.getElementById('team-search');
+  const cards = [...document.querySelectorAll('.team-card')];
+  const count = document.getElementById('team-count');
+  const empty = document.getElementById('no-teams');
+  input.addEventListener('input', () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const matches = card.dataset.search.toLocaleLowerCase().includes(query);
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    count.textContent = query ? visible + ' / ' + cards.length + ' チーム' : '全' + cards.length + 'チーム';
+    empty.hidden = visible !== 0;
+  });
+})();
+`}</script>
+
