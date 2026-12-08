@@ -17,7 +17,6 @@ CLS = {'PIONEER': 'Vanguard', 'WARRIOR': 'Guard', 'TANK': 'Defender', 'SNIPER': 
        'CASTER': 'Caster', 'MEDIC': 'Medic', 'SUPPORT': 'Supporter', 'SPECIAL': 'Specialist'}
 RAR = {'TIER_3': 3, 'TIER_4': 4, 'TIER_5': 5, 'TIER_6': 6}
 
-# Operators newer than the EN data mirror: wiki name -> CN character id (rarity/class come from the CN table)
 MANUAL = {
  'Bellone': 'char_4037_demetr', 'Closure': 'char_4228_closur', 'Crackborne': 'char_4225_tanya',
  "Kal'tsit Esperanta": 'char_1052_kalts2', 'Violet Mizutsune Orchid': 'char_1048_orchd2', 'Zinogre S Catapult': 'char_1049_catap2', 'Cairn': 'char_4214_cairn', "Ch'en the Dawnstreak": 'char_1050_chen3',
@@ -31,7 +30,7 @@ MANUAL = {
  'Zima the Raging Tide': 'char_1051_headb2',
 }
 
-ops = {}      # id -> dict(n, r, c)
+ops = {}
 byname = {}
 for k, v in en.items():
     if k.startswith('char_'):
@@ -52,14 +51,12 @@ def add(cid, name=None):
     ops[cid] = {'n': name or v['name'], 'r': RAR[v['rarity']], 'c': CLS[v['profession']]}
 
 
-# ---------- banners
 rows = [l.rstrip('\n').split('|') for l in open(f'{here}/banners.txt') if l.strip() and l[0] != '#']
 release = {}
 for l in open(f'{here}/release.txt'):
     n, d, lim = l.strip().split('|')
     release[n.lower()] = (d, lim == 'Y')
 
-# game-data limited ops
 limited = set()
 gamepool = {}
 for x in gacha:
@@ -82,7 +79,6 @@ for t, name, s, e, oplist in rows:
          'start': s, 'end': e, 'ops': ids}
     banners.append(b)
 
-# ---------- limited ops from release page
 for n, (d, lim) in release.items():
     if lim and n in byname:
         limited.add(byname[n])
@@ -91,16 +87,13 @@ for b in banners:
         for cid in b['ops']:
             limited.add(cid)
 
-# ---------- full pool candidates
 for k, v in en.items():
     if not k.startswith('char_') or v['rarity'] not in RAR or v.get('isNotObtainable'):
         continue
     if 'Headhunting' in (v.get('itemObtainApproach') or ''):
         add(k)
 
-# ---------- availability date
 known = {}
-# operators in the very first (Starter) pool are available from launch
 boot = gacha_all['newbeeGachaPoolClient'][0]['gachaPoolDetail']
 for line in boot.split('\n'):
     if '/' in line and not line.startswith('<'):
@@ -147,12 +140,10 @@ for cid, o in ops.items():
     appr = (en.get(cid) or cn[cid]).get('itemObtainApproach') or ''
     o['p'] = 1 if ('Headhunting' in appr or '招募寻访' in appr) else 0
 
-# ---------- sanity: rate-up ops must be listed with right availability
 for b in banners:
     for cid in b['ops']:
         assert ops[cid]['a'] <= b['start'], (b['name'], cid, ops[cid]['a'])
 
-# ---------- split ops per rarity
 for b in banners:
     b['up6'] = [c for c in b['ops'] if ops[c]['r'] == 6]
     b['up5'] = [c for c in b['ops'] if ops[c]['r'] == 5]
@@ -175,8 +166,6 @@ for b in banners:
         b['primary'] = [c for c in b['up6'] if first_seen[c] == b['start']]
         b['series'] = next(SERIES[c] for c in b['primary'] + b['up6'] if c in SERIES)
 
-# limited 6* of the same series that can show up as non-rate-up. Celebration limiteds return after one full Celebration
-# banner has passed (W excepted); Festival and Carnival limiteds from the next banner of their series.
 lim_banners = [b for b in banners if b['type'] == 'lim']
 for b in lim_banners:
     k = [x['id'] for x in lim_banners if x['series'] == b['series']].index(b['id'])
@@ -200,7 +189,6 @@ for b in banners:
     if b['type'] == 'lim' and len(b['primary']) != 2:
         print('limited banner without 2 primaries:', b['name'], [ops[c]['n'] for c in b['primary']])
 
-# ---------- images
 if imgdir:
     from PIL import Image
     os.makedirs(imgdir, exist_ok=True)

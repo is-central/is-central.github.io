@@ -5,6 +5,13 @@
   <div class="gs-wallet" aria-live="polite">
     <span class="gs-wallet-label">Balance</span>
     <strong class="gs-balance gs-bal">$0</strong>
+    <label class="gs-amount">
+      <span>Amount $</span>
+      <input type="number" id="gs-amount" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0" aria-label="Dollar amount" />
+      <button type="button" class="gs-btn gs-small gs-primary" id="gs-amount-add">Add</button>
+      <button type="button" class="gs-btn gs-small" id="gs-amount-set">Set balance</button>
+    </label>
+    <button type="button" class="gs-btn gs-small" data-add="10">+$10</button>
     <button type="button" class="gs-btn gs-small" data-add="100">+$100</button>
     <button type="button" class="gs-btn gs-small" data-add="1000">+$1,000</button>
     <button type="button" class="gs-btn gs-small gs-ghost" id="gs-reset">Reset everything</button>
@@ -55,7 +62,6 @@
     </div>
     <div id="gs-ov-cards" class="gs-cards"></div>
     <div class="gs-ov-foot">
-      <button type="button" class="gs-btn" id="gs-skip">Skip animation</button>
       <button type="button" class="gs-btn gs-primary" id="gs-ov-again1">Again ×1</button>
       <button type="button" class="gs-btn gs-primary" id="gs-ov-again10">Again ×10</button>
       <button type="button" class="gs-btn" id="gs-close">Close</button>
@@ -74,7 +80,7 @@
 <script>
   import raw from './data.json';
   import {
-    pullOnce, newSave, bannerState, baseOdds,
+    pullOnce, newSave, bannerState, baseOdds, points,
     COST, BASE6, BASE5, BASE4, BASE3, UP6, UP5, UP4, LIM_PRIMARY, LIM_SECONDARY_WEIGHT,
   } from './engine';
   import type { Banner, Data, Save } from './engine';
@@ -110,6 +116,7 @@
   }
 
   const MAX_GIFT = 100_000;
+  const MAX_AMOUNT = 1_000_000;
   let gift = 0;
   function readGift(): number {
     const m = /(?:^#|&)d=(\d{1,8})(?:&|$)/.exec(location.hash);
@@ -218,6 +225,7 @@
       <ul class="gs-statlist">
         <li>Total pulls: ${fmt(t.pulls)} · Spent: ${usd(t.spent)}</li>
         <li><span class="r6t">6★ ${t.r6}</span> · <span class="r5t">5★ ${t.r5}</span> · <span class="r4t">4★ ${t.r4}</span> · <span class="r3t">3★ ${t.r3}</span></li>
+        <li class="gs-pts">Points: <strong>${fmt(points(t))}</strong> <small>(6★ 360 · 5★ 120 · 3★/4★ 10 each)</small></li>
         <li>Operators collected: ${s.owned.length}</li>
       </ul>
       ${log}`;
@@ -231,6 +239,25 @@
 
   function setMsg(t: string) {
     $('gs-msg').textContent = t;
+  }
+
+  function applyAmount(mode: 'add' | 'set') {
+    const inp = $('gs-amount') as HTMLInputElement;
+    const v = Math.floor(Number(inp.value));
+    if (!Number.isFinite(v) || inp.value.trim() === '' || v < 0 || v > MAX_AMOUNT) {
+      setMsg(`Enter a whole dollar amount between $0 and ${usd(MAX_AMOUNT)}.`);
+      return;
+    }
+    const next = mode === 'add' ? state.save.balance + v : v;
+    if (next > MAX_AMOUNT) {
+      setMsg(`The balance can't go above ${usd(MAX_AMOUNT)}.`);
+      return;
+    }
+    state.save.balance = next;
+    persist();
+    setBal();
+    setMsg('');
+    inp.value = '';
   }
 
   function doPull(n: number) {
@@ -304,6 +331,10 @@
       persist();
       setMsg('');
       setBal();
+    } else if (t.id === 'gs-amount-add') {
+      applyAmount('add');
+    } else if (t.id === 'gs-amount-set') {
+      applyAmount('set');
     } else if (t.dataset.gift) {
       if (t.dataset.gift === 'add') state.save.balance += gift;
       else if (t.dataset.gift === 'replace') state.save.balance = gift;
@@ -319,8 +350,6 @@
       doPull(10);
     } else if (t.id === 'gs-close') {
       closeResults();
-    } else if (t.id === 'gs-skip') {
-      $('gs-overlay').classList.add('skip');
     } else if (t.id === 'gs-reset') {
       if (confirm('Reset your balance and collection on this device?')) {
         state = { save: newSave(START_BALANCE), log: [], selected: state.selected };
@@ -330,6 +359,13 @@
         renderBanner();
       }
     }
+  });
+  $('gs-amount').addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter') applyAmount('add');
+  });
+  $('gs-overlay').addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    $('gs-overlay').classList.add('skip');
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('gs-overlay').hidden) closeResults();
@@ -381,6 +417,8 @@
   .gs-btn { font: inherit; cursor: pointer; min-height: 2.5rem; padding: 0.4rem 0.9rem; border-radius: 6px; border: 1px solid var(--gs-line); background: var(--sl-color-gray-6, #24262c); color: var(--gs-text); }
   .gs-btn:hover:not(:disabled) { border-color: var(--gs-accent); }
   .gs-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .gs-amount { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; font-size: 0.85rem; color: var(--gs-dim); }
+  .gs-amount input { width: 7rem; min-height: 2rem; padding: 0.2rem 0.5rem; font: inherit; color: var(--gs-text); background: var(--sl-color-bg, #111); border: 1px solid var(--gs-line); border-radius: 6px; }
   .gs-small { min-height: 2rem; padding: 0.2rem 0.65rem; font-size: 0.85rem; }
   .gs-ghost { margin-left: auto; background: none; }
   .gs-primary { background: var(--gs-accent); border-color: var(--gs-accent); color: #fff; font-weight: 700; font-size: 1rem; padding: 0.45rem 1.2rem; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }

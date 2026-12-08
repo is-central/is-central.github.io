@@ -32,8 +32,13 @@ export const BASE3 = 0.4;
 export const UP6 = 0.5;
 export const UP5 = 0.5;
 export const UP4 = 0.2;
+export const POINTS: Record<number, number> = { 6: 360, 5: 120, 4: 10, 3: 10 };
 export const LIM_PRIMARY = 0.7;
 export const LIM_SECONDARY_WEIGHT = 5;
+
+export function points(totals: Totals): number {
+  return totals.r6 * POINTS[6] + totals.r5 * POINTS[5] + totals.r4 * POINTS[4] + totals.r3 * POINTS[3];
+}
 
 export function newSave(balance = 100): Save {
   return {
