@@ -4,6 +4,8 @@ description: Meet the teams taking part in Sui's Mahjong House.
 tableOfContents: false
 ---
 
+import LanguageSwitcher from '../../../../../components/LanguageSwitcher.astro';
+
 export const showNumbers = false;
 
 export const discordNames = {
@@ -84,6 +86,8 @@ export const teams = [
 );
 
 <div className="back-button-container"><a href="/events/jp/suis-mahjong-house/overview/" className="back-button"><span className="back-arrow">←</span><span className="back-text">Back to Tournament page</span></a></div>
+
+<LanguageSwitcher />
 
 <div className="player-directory">
   <div className="directory-heading">
