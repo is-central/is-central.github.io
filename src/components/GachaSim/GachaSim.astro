@@ -179,12 +179,11 @@
   function rulesFor(b: Banner): string[] {
     const r = [
       `Base rates: 6★ ${pct(BASE6)}, 5★ ${pct(BASE5)}, 4★ ${pct(BASE4)}, 3★ ${pct(BASE3)}, identical on every banner. After ${SOFT_PITY_START} pulls without a 6★, the 6★ rate rises by 2% per pull (4% on pull ${SOFT_PITY_START + 1}) until a 6★ is guaranteed on pull 99.`,
-      'At least one 5★ or higher is guaranteed in every 10 pulls; a 6★ also counts.',
       b.type === 'lt' ? 'Pity carries over between Limited-Time banners.' : 'Pity is tracked separately for this banner.',
       b.type === 'lim'
         ? `Limited banner: the two new 6★ share ${pct(LIM_PRIMARY)} of 6★ pulls (${pct(LIM_PRIMARY / 2)} each); the other ${pct(1 - LIM_PRIMARY)} goes to older operators, with the older featured limited 6★ at ${LIM_SECONDARY_WEIGHT}× the rate of the rest. Only limited operators of the same series (Celebration, Festival or Carnival) can appear in it. Rate-up 5★ take ${pct(UP5)} of 5★ pulls and rate-up 4★ ${pct(UP4)} of 4★ pulls.`
         : `Rate-up operators take ${pct(UP6)} of 6★ pulls, ${pct(UP5)} of 5★ pulls and ${pct(UP4)} of 4★ pulls, split evenly; the rest comes from the general pool.`,
-      'No free copies: there is no crossover guarantee, Data Contract exchange or free claim after 300 pulls.',
+      'There is no guaranteed 5★ in ten pulls, and no free copies: no crossover guarantee, Data Contract exchange or free claim after 300 pulls.',
     ];
     return r;
   }

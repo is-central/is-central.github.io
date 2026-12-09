@@ -14,7 +14,7 @@ export interface Banner {
 }
 export interface Data { banners: Banner[]; ops: Record<string, Op> }
 
-export interface Pity { s6: number; s5: number }
+export interface Pity { s6: number }
 export interface BannerState { pulls: number }
 export interface Totals { pulls: number; spent: number; r6: number; r5: number; r4: number; r3: number }
 export interface Save {
@@ -64,7 +64,7 @@ export function rate6(sinceLast6: number): number {
 }
 
 export function pityState(save: Save, b: Banner): Pity {
-  return (save.pity[seriesKey(b)] ??= { s6: 0, s5: 0 });
+  return (save.pity[seriesKey(b)] ??= { s6: 0 });
 }
 
 export function bannerState(save: Save, b: Banner): BannerState {
@@ -125,20 +125,10 @@ export function pullOnce(data: Data, b: Banner, save: Save, rng: () => number = 
   const p4 = (BASE4 / (1 - BASE6)) * rest;
 
   const x = rng();
-  let rarity = x < p6 ? 6 : x < p6 + p5 ? 5 : x < p6 + p5 + p4 ? 4 : 3;
-  if (rarity < 5 && pity.s5 >= 9) rarity = 5;
+  const rarity = x < p6 ? 6 : x < p6 + p5 ? 5 : x < p6 + p5 + p4 ? 4 : 3;
   const id = pick(data, b, rarity, rng);
 
-  if (rarity === 6) {
-    pity.s6 = 0;
-    pity.s5 = 0;
-  } else if (rarity === 5) {
-    pity.s6 += 1;
-    pity.s5 = 0;
-  } else {
-    pity.s6 += 1;
-    pity.s5 += 1;
-  }
+  pity.s6 = rarity === 6 ? 0 : pity.s6 + 1;
 
   save.totals.pulls += 1;
   save.totals[`r${rarity}` as 'r6' | 'r5' | 'r4' | 'r3'] += 1;
