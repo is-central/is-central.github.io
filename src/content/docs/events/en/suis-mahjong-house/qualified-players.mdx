@@ -65,7 +65,7 @@ export const teams = [
 ["Bingo Bonge Basslinelovers",["ArKNP23#4410","Metalgear Rising professional, knows how to line it up"],["NightEdge#5969","abandoned account"],["Azen#2466","I love Lappland but converted to Bassline"]],
 ["Mr. No Bean",["NiceshotMate#8937","Penguin"],["Celestia#5170","Jan"],["Celestia#5170","ooftown"]],
 ["KYS",["Ikeda#7903","competitive racer"],["Ixalia#3306","questionable gymbro"],["DegenPlapper#0388","chronic weeb"]],
-["Gloriana",["めいせいのおう#2790","Faust knows all outcomes; Contessa always wins; Our team's Blue Box shall not be conquered! (Minor leaks are within expectations)"],["Aizeroth#9504","I like breach squads and have never done wage war"],["Lukas#3773","90% larp and 10% actual practice is basically all the preparation I have when it comes to IS6"]],
+["Gloriana",["めいせいのおう#2790","Faust knows all outcomes; Contessa always wins; Our team's Blue Box shall not be conquered! (Minor leaks are within expectations)"],["Aizeroth#9504","Manticore alter waiting room"],["Lukas#3773","90% larp and 10% actual practice is basically all the preparation I have when it comes to IS6"]],
 ["Swimsuit Haters",["polymer#6737","Check out Team FUK's clear of end2a on Bait's youtube channel!"],["Bait#0869","hi I’m getting carried :D"],["MesYukei#7862","Say NO to time limits"]],
 ["Chuuni Pride",["Ourple#0908","Just want to do well to help promote my IS6 guide"],["四月#1662","the sword"],["Johnny#2755","If I don't wield the sword, I can't protect you. If I keep wielding the sword, I can't embrace you."]],
 ['"See the Light"',["natu#9382","This is my first time participating in the tournament. I want to demonstrate a consistent performance."],["Sabamaru#5122","I am just a fish"],["黒#2873","I hate Leisures.\nI love Scout.\nCan you listen？Sui’s garden."]],
@@ -91,7 +91,7 @@ export const teams = [
     <p>75 players, in teams of three, have gathered around a mahjong table somewhere on these vast lands...</p>
   </div>
   <label className="directory-search">Find a team or player<input id="team-search" type="search" placeholder="Search teams and players…" autoComplete="off" /></label>
-  <p id="team-count" className="team-count" aria-live="polite">Showing all 27 teams</p>
+  <p id="team-count" className="team-count" aria-live="polite">Showing all 25 teams</p>
   <div className="team-list">
     {teams.map(([team, ...players], index) => <details className="team-card" data-search={[team, ...players.flatMap((player, i) => [player[0], discordNames[team]?.[i] ?? ''])].join(' ').toLowerCase()}><summary><span className="team-tile">{String(index + 1).padStart(2, '0')}</span><span className="team-summary"><span className="team-name">{team}</span><span className="team-players">{players.map((player, i) => displayName(player, discordNames[team]?.[i])).join(' · ')}</span></span><span className="team-toggle" aria-hidden="true">+</span></summary><div className="player-grid">{players.map((player, i) => <article className="player-card"><span className="player-number">PLAYER 0{i + 1}</span><h3>{displayName(player, discordNames[team]?.[i])}</h3>{player[1] ? <p>{player[1]}</p> : <p className="no-intro">No introduction provided.</p>}</article>)}</div></details>)}
   </div>
