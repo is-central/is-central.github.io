@@ -14,10 +14,12 @@ export interface Banner {
 }
 export interface Data { banners: Banner[]; ops: Record<string, Op> }
 
+export interface Pity { s6: number; s5: number }
 export interface BannerState { pulls: number }
 export interface Totals { pulls: number; spent: number; r6: number; r5: number; r4: number; r3: number }
 export interface Save {
   balance: number;
+  pity: Record<string, Pity>;
   banners: Record<string, BannerState>;
   owned: string[];
   totals: Totals;
@@ -29,6 +31,8 @@ export const BASE6 = 0.02;
 export const BASE5 = 0.08;
 export const BASE4 = 0.5;
 export const BASE3 = 0.4;
+export const SOFT_PITY_START = 50;
+export const SOFT_PITY_STEP = 0.02;
 export const UP6 = 0.5;
 export const UP5 = 0.5;
 export const UP4 = 0.2;
@@ -43,10 +47,24 @@ export function points(totals: Totals): number {
 export function newSave(balance = 100): Save {
   return {
     balance,
+    pity: {},
     banners: {},
     owned: [],
     totals: { pulls: 0, spent: 0, r6: 0, r5: 0, r4: 0, r3: 0 },
   };
+}
+
+export function seriesKey(b: Banner): string {
+  return b.type === 'lt' ? 'standard' : b.id;
+}
+
+export function rate6(sinceLast6: number): number {
+  if (sinceLast6 < SOFT_PITY_START) return BASE6;
+  return Math.min(1, BASE6 + SOFT_PITY_STEP * (sinceLast6 - SOFT_PITY_START + 1));
+}
+
+export function pityState(save: Save, b: Banner): Pity {
+  return (save.pity[seriesKey(b)] ??= { s6: 0, s5: 0 });
 }
 
 export function bannerState(save: Save, b: Banner): BannerState {
@@ -97,12 +115,30 @@ function pick(data: Data, b: Banner, rarity: number, rng: () => number): string 
 }
 
 export function pullOnce(data: Data, b: Banner, save: Save, rng: () => number = Math.random): PullResult {
+  const pity = pityState(save, b);
   const bs = bannerState(save, b);
   bs.pulls += 1;
 
+  const p6 = rate6(pity.s6);
+  const rest = 1 - p6;
+  const p5 = (BASE5 / (1 - BASE6)) * rest;
+  const p4 = (BASE4 / (1 - BASE6)) * rest;
+
   const x = rng();
-  const rarity = x < BASE6 ? 6 : x < BASE6 + BASE5 ? 5 : x < BASE6 + BASE5 + BASE4 ? 4 : 3;
+  let rarity = x < p6 ? 6 : x < p6 + p5 ? 5 : x < p6 + p5 + p4 ? 4 : 3;
+  if (rarity < 5 && pity.s5 >= 9) rarity = 5;
   const id = pick(data, b, rarity, rng);
+
+  if (rarity === 6) {
+    pity.s6 = 0;
+    pity.s5 = 0;
+  } else if (rarity === 5) {
+    pity.s6 += 1;
+    pity.s5 = 0;
+  } else {
+    pity.s6 += 1;
+    pity.s5 += 1;
+  }
 
   save.totals.pulls += 1;
   save.totals[`r${rarity}` as 'r6' | 'r5' | 'r4' | 'r3'] += 1;

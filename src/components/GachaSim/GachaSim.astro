@@ -80,7 +80,7 @@
 <script>
   import raw from './data.json';
   import {
-    pullOnce, newSave, bannerState, baseOdds, points,
+    pullOnce, newSave, bannerState, pityState, rate6, baseOdds, points, SOFT_PITY_START,
     COST, BASE6, BASE5, BASE4, BASE3, UP6, UP5, UP4, LIM_PRIMARY, LIM_SECONDARY_WEIGHT,
   } from './engine';
   import type { Banner, Data, Save } from './engine';
@@ -178,11 +178,13 @@
   const pct = (x: number) => `${+(x * 100).toFixed(2)}%`;
   function rulesFor(b: Banner): string[] {
     const r = [
-      `Every banner uses the same base odds: 6★ ${pct(BASE6)}, 5★ ${pct(BASE5)}, 4★ ${pct(BASE4)}, 3★ ${pct(BASE3)} on every pull.`,
+      `Base rates: 6★ ${pct(BASE6)}, 5★ ${pct(BASE5)}, 4★ ${pct(BASE4)}, 3★ ${pct(BASE3)}, identical on every banner. After ${SOFT_PITY_START} pulls without a 6★, the 6★ rate rises by 2% per pull (4% on pull ${SOFT_PITY_START + 1}) until a 6★ is guaranteed on pull 99.`,
+      'At least one 5★ or higher is guaranteed in every 10 pulls; a 6★ also counts.',
+      b.type === 'lt' ? 'Pity carries over between Limited-Time banners.' : 'Pity is tracked separately for this banner.',
       b.type === 'lim'
         ? `Limited banner: the two new 6★ share ${pct(LIM_PRIMARY)} of 6★ pulls (${pct(LIM_PRIMARY / 2)} each); the other ${pct(1 - LIM_PRIMARY)} goes to older operators, with the older featured limited 6★ at ${LIM_SECONDARY_WEIGHT}× the rate of the rest. Only limited operators of the same series (Celebration, Festival or Carnival) can appear in it. Rate-up 5★ take ${pct(UP5)} of 5★ pulls and rate-up 4★ ${pct(UP4)} of 4★ pulls.`
         : `Rate-up operators take ${pct(UP6)} of 6★ pulls, ${pct(UP5)} of 5★ pulls and ${pct(UP4)} of 4★ pulls, split evenly; the rest comes from the general pool.`,
-      'No pity of any kind: no rising 6★ rate, no guaranteed 5★ in ten pulls, no focused selection, crossover guarantee or Data Contracts. Every pull is independent.',
+      'No free copies: there is no crossover guarantee, Data Contract exchange or free claim after 300 pulls.',
     ];
     return r;
   }
@@ -214,12 +216,15 @@
     const b = banner();
     const s = state.save;
     const bs = bannerState(s, b);
+    const pity = pityState(s, b);
     const t = s.totals;
     const log = state.log.length ? `<h3 class="gs-h">Recent 6★</h3><ol class="gs-log">${state.log.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>` : '';
     $('gs-stats').innerHTML = `
       <h3 class="gs-h">This banner</h3>
       <ul class="gs-statlist">
         <li>Pulls here: ${bs.pulls}</li>
+        <li>Pulls since last 6★${b.type === 'lt' ? ' (shared by Limited-Time banners)' : ''}: ${pity.s6}${pity.s6 >= SOFT_PITY_START ? ' (soft pity)' : ''}</li>
+        <li>Current 6★ rate: ${pct(rate6(pity.s6))}</li>
       </ul>
       <h3 class="gs-h">All banners</h3>
       <ul class="gs-statlist">
