@@ -66,18 +66,18 @@ const updatedText =
     <table class="sb-table" aria-label={data.title ?? "Scoreboard"}>
       <thead>
         <tr>
-          <th scope="col" class="c-team">Team name</th>
-          <th scope="col" class="c-player">Player 1</th>
-          <th scope="col" class="c-num">Dollars</th>
-          <th scope="col" class="c-player">Player 2</th>
-          <th scope="col" class="c-num">Dollars</th>
-          <th scope="col" class="c-player">Player 3</th>
-          <th scope="col" class="c-num">Dollars</th>
-          <th scope="col" class="c-num">Yan gained</th>
-          <th scope="col" class="c-num">Yan spent</th>
-          <th scope="col" class="c-num">Team Dollars</th>
-          <th scope="col" class="c-num">Points</th>
-          <th scope="col" class="c-num">P/D ratio</th>
+          <th scope="col" class="c-team" data-sort-type="text"><button type="button" class="sort-button">Team name<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-player" data-sort-type="text"><button type="button" class="sort-button">Player 1<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Dollars<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-player" data-sort-type="text"><button type="button" class="sort-button">Player 2<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Dollars<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-player" data-sort-type="text"><button type="button" class="sort-button">Player 3<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Dollars<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Yan gained<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Yan spent<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Team Dollars<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">Points<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" class="c-num" data-sort-type="number"><button type="button" class="sort-button">P/D ratio<span class="sort-indicator" aria-hidden="true"></span></button></th>
         </tr>
       </thead>
       <tbody>
@@ -85,7 +85,7 @@ const updatedText =
           const slots = [0, 1, 2].map((i) => entry.players?.[i]);
           return (
             <tr>
-              <th scope="row" class="c-team">
+              <th scope="row" class="c-team" data-sort-value={entry.team ?? ""}>
                 <span class="team-cell">
                   {entry.rank != null && <span class="rank">#{entry.rank}</span>}
                   <span class="team-name">
@@ -98,7 +98,7 @@ const updatedText =
               </th>
               {slots.map((p) => (
                 <>
-                  <td class="c-player">
+                  <td class="c-player" data-sort-value={p?.name ?? ""}>
                     {p ? (
                       <span class="p-name">
                         {p.name}
@@ -110,14 +110,14 @@ const updatedText =
                       dash
                     )}
                   </td>
-                  <td class:list={["c-num", "c-dollars", { neg: isNum(p?.dollars) && p.dollars < 0 }]}>{fmtMoney(p?.dollars)}</td>
+                  <td data-sort-value={isNum(p?.dollars) ? p.dollars : ""} class:list={["c-num", "c-dollars", { neg: isNum(p?.dollars) && p.dollars < 0 }]}>{fmtMoney(p?.dollars)}</td>
                 </>
               ))}
-              <td class="c-num">{fmtYan(entry.yanGained)}</td>
-              <td class="c-num">{fmtYan(entry.yanSpent)}</td>
-              <td class:list={["c-num", { neg: isNum(entry.teamDollars) && entry.teamDollars < 0 }]}>{fmtMoney(entry.teamDollars)}</td>
-              <td class="c-num c-points">{fmtPoints(entry.points)}</td>
-              <td class="c-num">{fmtRatio(ratioOf(entry))}</td>
+              <td class="c-num" data-sort-value={isNum(entry.yanGained) ? entry.yanGained : ""}>{fmtYan(entry.yanGained)}</td>
+              <td class="c-num" data-sort-value={isNum(entry.yanSpent) ? entry.yanSpent : ""}>{fmtYan(entry.yanSpent)}</td>
+              <td data-sort-value={isNum(entry.teamDollars) ? entry.teamDollars : ""} class:list={["c-num", { neg: isNum(entry.teamDollars) && entry.teamDollars < 0 }]}>{fmtMoney(entry.teamDollars)}</td>
+              <td class="c-num c-points" data-sort-value={isNum(entry.points) ? entry.points : ""}>{fmtPoints(entry.points)}</td>
+              <td class="c-num" data-sort-value={ratioOf(entry) ?? ""}>{fmtRatio(ratioOf(entry))}</td>
             </tr>
           );
         })}
@@ -127,6 +127,34 @@ const updatedText =
 
   {updatedText && <div class="sb-updated">Updated {updatedText}</div>}
 </div>
+
+<script>
+  document.querySelectorAll('.sb-table').forEach((table) => {
+    const body = table.querySelector('tbody');
+    const headers = [...table.querySelectorAll('thead th')];
+    if (!body) return;
+    headers.forEach((header, column) => {
+      const button = header.querySelector('button');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const type = header.dataset.sortType;
+        const descending = header.getAttribute('aria-sort') === 'ascending' ||
+          (!header.hasAttribute('aria-sort') && type === 'number');
+        const rows = [...body.rows].map((row, index) => ({ row, index }));
+        rows.sort((a, b) => {
+          const av = a.row.cells[column]?.dataset.sortValue ?? '';
+          const bv = b.row.cells[column]?.dataset.sortValue ?? '';
+          if (!av || !bv) return !av && !bv ? a.index - b.index : (!av ? 1 : -1);
+          const comparison = type === 'number' ? Number(av) - Number(bv) : av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' });
+          return (descending ? -comparison : comparison) || a.index - b.index;
+        });
+        rows.forEach(({ row }) => body.appendChild(row));
+        headers.forEach((h) => h.removeAttribute('aria-sort'));
+        header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+      });
+    });
+  });
+</script>
 
 <style>
   .sb {
@@ -190,6 +218,25 @@ const updatedText =
     padding-top: 0.4rem;
     padding-bottom: 0.4rem;
   }
+
+  .sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .sort-button:hover { color: var(--sl-color-white); }
+  .sort-button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; }
+  .sort-indicator::after { content: "↕"; opacity: 0.45; }
+  th[aria-sort="ascending"] .sort-indicator::after { content: "↑"; opacity: 1; }
+  th[aria-sort="descending"] .sort-indicator::after { content: "↓"; opacity: 1; }
 
   /* numeric columns */
   .sb-table .c-num {
