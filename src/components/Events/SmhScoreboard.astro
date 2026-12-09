@@ -133,10 +133,22 @@ const updatedText =
     const body = table.querySelector('tbody');
     const headers = [...table.querySelectorAll('thead th')];
     if (!body) return;
+    const defaultRows = [...body.rows];
+    let activeHeader = null;
+    let clicks = 0;
     headers.forEach((header, column) => {
       const button = header.querySelector('button');
       if (!button) return;
       button.addEventListener('click', () => {
+        clicks = activeHeader === header ? clicks + 1 : 1;
+        activeHeader = header;
+        if (clicks === 3) {
+          defaultRows.forEach((row) => body.appendChild(row));
+          headers.forEach((h) => h.removeAttribute('aria-sort'));
+          activeHeader = null;
+          clicks = 0;
+          return;
+        }
         const type = header.dataset.sortType;
         const descending = header.getAttribute('aria-sort') === 'ascending' ||
           (!header.hasAttribute('aria-sort') && type === 'number');
