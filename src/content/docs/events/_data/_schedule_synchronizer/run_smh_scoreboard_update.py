@@ -31,25 +31,30 @@ REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", ".."))
 OUTPUT_DIR = os.path.join(REPO_ROOT, "events", "_data", TOURNAMENT_NAME)
 
 # Column indices (0-based). Row 1 holds the headers, entries start on row 2.
-#   A Team name | B Player 1 | C Video | D Dollars | E Player 2 | F Video | G Dollars |
-#   H Player 3 | I Video | J Dollars | K Yan gained | L Yan spent | M Team Dollars | N Points | (O P/D ratio)
+#   A Team name | B Squad 1 | C Player 1 | D Video | E Dollars |
+#   F Squad 2 | G Player 2 | H Video | I Dollars |
+#   J Squad 3 | K Player 3 | L Video | M Dollars |
+#   N Yan gained | O Yan spent | P Team Dollars | Q Points | (R P/D ratio)
 # The P/D ratio column is not read: the scoreboard component calculates it.
 COL_TEAM = 0
-PLAYER_COLS = [  # (name, video, dollars) for Player 1, 2, 3 in play order
-    (1, 2, 3),
-    (4, 5, 6),
-    (7, 8, 9),
+PLAYER_COLS = [  # (squad, name, video, dollars) for Player 1, 2, 3 in play order
+    (1, 2, 3, 4),
+    (5, 6, 7, 8),
+    (9, 10, 11, 12),
 ]
-COL_YAN_GAINED = 10
-COL_YAN_SPENT = 11
-COL_TEAM_DOLLARS = 12
-COL_POINTS = 13
+COL_YAN_GAINED = 13
+COL_YAN_SPENT = 14
+COL_TEAM_DOLLARS = 15
+COL_POINTS = 16
 
-# The first 14 headers must match these (case-insensitive), otherwise the run stops.
+# The first 17 headers must match these (case-insensitive), otherwise the run stops.
 # This protects the public scoreboard if someone inserts or moves a column in the sheet.
 EXPECTED_HEADERS = [
-    "team name", "player 1", "video", "dollars", "player 2", "video", "dollars",
-    "player 3", "video", "dollars", "yan gained", "yan spent", "team dollars", "points",
+    "team name",
+    "squad 1", "player 1", "video", "dollars",
+    "squad 2", "player 2", "video", "dollars",
+    "squad 3", "player 3", "video", "dollars",
+    "yan gained", "yan spent", "team dollars", "points",
 ]
 
 # Google Sheets error values, treated as empty cells. Sheets often appends an explanation,
@@ -93,6 +98,24 @@ def clean_text(value):
         return None
     text = str(value).strip()
     return text or None
+
+
+def parse_squad(value, where):
+    """Squad cell -> file-name slug, e.g. "IS6-Merchant Squad" -> "is6-merchant-squad".
+
+    The component loads events/squads/<slug>.png, so the slug is lowercase letters, digits and
+    hyphens only. Spaces and underscores become hyphens. None if the cell is empty or unusable.
+    """
+    text = clean_text(value)
+    if not text:
+        return None
+    slug = re.sub(r"[\s_]+", "-", text.lower())
+    slug = re.sub(r"[^\w-]", "", slug, flags=re.UNICODE)  # keeps letters/digits of any language
+    slug = re.sub(r"-{2,}", "-", slug).strip("-")
+    if not slug:
+        print(f"{where} ignored: '{text}' is not a usable squad name", file=sys.stderr)
+        return None
+    return slug
 
 
 def parse_number(value, where):
@@ -204,12 +227,13 @@ def check_headers(df, label):
 def build_players(row, where):
     """Players in play order. A missing player is None (so positions stay Player 1, 2, 3)."""
     players = []
-    for n, (col_name, col_video, col_dollars) in enumerate(PLAYER_COLS, start=1):
+    for n, (col_squad, col_name, col_video, col_dollars) in enumerate(PLAYER_COLS, start=1):
+        squad = parse_squad(get_cell(row, col_squad), f"{where} Player {n} squad")
         name = clean_text(get_cell(row, col_name))
         dollars = parse_number(get_cell(row, col_dollars), f"{where} Player {n} dollars")
         videos = parse_videos(get_cell(row, col_video), f"{where} Player {n} video")
 
-        if not name and dollars is None and not videos:
+        if not name and dollars is None and not videos and not squad:
             players.append(None)
             continue
         if not name:
@@ -217,6 +241,8 @@ def build_players(row, where):
             name = f"Player {n}"
 
         player = {"name": name}
+        if squad:
+            player["squad"] = squad
         if dollars is not None:
             player["dollars"] = dollars
         if videos:

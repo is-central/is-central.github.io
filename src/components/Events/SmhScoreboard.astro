@@ -3,7 +3,14 @@
 // Columns: Team name | Player 1 | Dollars | Player 2 | Dollars | Player 3 | Dollars |
 //          Yan gained | Yan spent | Team Dollars | Points | P/D ratio
 // Data shape: see scoreboard.example.json
+// A player can also have "squad": "is6-merchant-squad", shown as an icon left of the name.
 const { data } = Astro.props;
+
+// Where the squad icons are served from: <SQUAD_IMAGE_BASE><squad>.png
+// (the file events/squads/is6-merchant-squad.png -> /events/squads/is6-merchant-squad.png)
+const SQUAD_IMAGE_BASE = "/events/squads/";
+const squadSrc = (squad) => `${SQUAD_IMAGE_BASE}${encodeURIComponent(squad)}.png`;
+const squadLabel = (squad) => squad.replace(/-/g, " ");
 
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const dash = "—";
@@ -101,8 +108,33 @@ const updatedText =
                   <td class="c-player" data-sort-value={p?.name ?? ""}>
                     {p ? (
                       <span class="p-name">
-                        {p.name}
-                        {p.videos?.map((v) => (
+                        <span class="p-id">
+                          {p.squad && (
+                            <img
+                              class="squad-icon"
+                              src={squadSrc(p.squad)}
+                              alt=""
+                              title={squadLabel(p.squad)}
+                              width="22"
+                              height="22"
+                              loading="lazy"
+                              decoding="async"
+                              onerror="this.remove()"
+                            />
+                          )}
+                          {p.videos?.[0] ? (
+                            <a
+                              href={p.videos[0].href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="p-link"
+                              title={`Watch ${p.videos[0].label}`}
+                            >{p.name}</a>
+                          ) : (
+                            <span>{p.name}</span>
+                          )}
+                        </span>
+                        {p.videos?.slice(1).map((v) => (
                           <a href={v.href} target="_blank" rel="noopener noreferrer" class="vod vod-sm">▶ {v.label}</a>
                         ))}
                       </span>
@@ -277,6 +309,48 @@ const updatedText =
     align-items: center;
     flex-wrap: wrap;
     gap: 0.35rem;
+  }
+  .p-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  /* player name that opens the player's first video */
+  .sb-table .p-link {
+    color: var(--sl-color-text-accent, var(--sl-color-accent));
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition: color 0.12s, text-decoration-color 0.12s;
+  }
+  /* .sb-table .p-link::after {
+    content: "▶";
+    display: inline-block;
+    margin-left: 0.3em;
+    font-size: 0.6em;
+    vertical-align: 0.1em;
+    opacity: 0.75;
+    text-decoration: none;
+  } */
+  .sb-table .p-link:hover,
+  .sb-table .p-link:focus-visible {
+    color: var(--sl-color-white);
+    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
+  }
+  .sb-table .p-link:hover::after,
+  .sb-table .p-link:focus-visible::after {
+    opacity: 1;
+  }
+  .sb-table .squad-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    object-fit: contain;
   }
 
   /* first column: rank + team, stays visible while scrolling sideways */
