@@ -1,4 +1,1066 @@
 {
-  "updated": "2026-11-20T01:45:42Z",
-  "entries": []
+  "updated": "2026-12-16T01:09:44Z",
+  "entries": [
+    {
+      "team": "KYS",
+      "players": [
+        {
+          "name": "Aoyama",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 3258.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/bj87M9nfs9o"
+            }
+          ]
+        },
+        {
+          "name": "JustShadow",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 6362.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/YU81qLx0dE0"
+            }
+          ]
+        },
+        {
+          "name": "Leizi's chair",
+          "squad": "is6-tourist-squad",
+          "dollars": 4908.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/qK6lB2WHmgw"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1045,
+      "yanSpent": 600,
+      "teamDollars": 14528.99,
+      "points": 41680
+    },
+    {
+      "team": "Mr. No Bean",
+      "players": [
+        {
+          "name": "Penguin",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 5477,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/E8GJixb9viU"
+            }
+          ]
+        },
+        {
+          "name": "Jan",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 7491,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/uYAkDWj61J0"
+            }
+          ]
+        },
+        {
+          "name": "ooftown",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 2200,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=_3Bb5rcmmWw"
+            }
+          ]
+        }
+      ],
+      "yanGained": 3900,
+      "yanSpent": 3300,
+      "teamDollars": 15168,
+      "points": 45520
+    },
+    {
+      "team": "Lemuen's Luxury Milk Stand",
+      "players": [
+        {
+          "name": "Rain",
+          "squad": "is6-knowledge-squad",
+          "dollars": 1683.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/-kodr_vRyDQ"
+            }
+          ]
+        },
+        {
+          "name": "Andreanana",
+          "squad": "is6-proxy-squad",
+          "dollars": 900,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=I9eAZzQ-GXo"
+            }
+          ]
+        },
+        {
+          "name": "Maple",
+          "squad": "is6-merchant-squad",
+          "dollars": 650,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/E4kzncMOTp0"
+            }
+          ]
+        }
+      ],
+      "yanGained": 350,
+      "yanSpent": 200,
+      "teamDollars": 3233.33,
+      "points": 9480
+    },
+    {
+      "team": "Bassline Bois",
+      "players": [
+        {
+          "name": "ArKNP23",
+          "squad": "is6-proxy-squad",
+          "dollars": 7431,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/vVeMMCQ25BI"
+            }
+          ]
+        },
+        {
+          "name": "NightEdge",
+          "squad": "is6-proxy-squad",
+          "dollars": 5937,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/m4hTqMbtPSY"
+            }
+          ]
+        },
+        {
+          "name": "Azen",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 5425,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/1M80zezTEkM?is=6xyWF2pZ0UI4Y8od"
+            }
+          ]
+        }
+      ],
+      "yanGained": 4095,
+      "yanSpent": 3700,
+      "teamDollars": 19593,
+      "points": 56230
+    },
+    {
+      "team": "We're In Big Debt",
+      "players": [
+        {
+          "name": "Bl4keP",
+          "squad": "is6-tactical-assault-squad",
+          "dollars": 883.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/rTXaJpur1NA"
+            }
+          ]
+        },
+        {
+          "name": "Natsukoi",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 4070.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=DL0hSPTMm-s"
+            }
+          ]
+        },
+        {
+          "name": "Zephs",
+          "squad": "is6-merchant-squad",
+          "dollars": 3308.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/EX4oZ2ZKJhw"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1350,
+      "yanSpent": 1200,
+      "teamDollars": 8461.99,
+      "points": 26470
+    },
+    {
+      "team": "Co-Tree Braincells Left",
+      "players": [
+        {
+          "name": "MoonlightSNT",
+          "squad": "is6-tactical-ranged-squad",
+          "dollars": 4362.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=oMuhPfu0zlY&t=3763s"
+            }
+          ]
+        },
+        {
+          "name": "JustKong",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 4958.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/QA_gmA-eVeU?si=roshnjCfoLagKmb6"
+            }
+          ]
+        },
+        {
+          "name": "Kori",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 2925,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/eUf8oQs2IoE"
+            }
+          ]
+        }
+      ],
+      "yanGained": 2000,
+      "yanSpent": 1500,
+      "teamDollars": 12445.66,
+      "points": 38500
+    },
+    {
+      "team": "Sakiko's Torture Chamber",
+      "players": [
+        {
+          "name": "Superior",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 1508.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/OfsYAuNT-ww"
+            }
+          ]
+        },
+        {
+          "name": "ramonR",
+          "squad": "is6-knowledge-squad",
+          "dollars": 4125,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/ZvqR2V2fgss"
+            }
+          ]
+        },
+        {
+          "name": "MindH4cker",
+          "squad": "is6-tourist-squad",
+          "dollars": 950,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/JQpbqg3crw4"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1100,
+      "yanSpent": 800,
+      "teamDollars": 6583.33,
+      "points": 19870
+    },
+    {
+      "team": "Team Shuo me the money",
+      "players": [
+        {
+          "name": "Koo",
+          "squad": "is6-tactical-destruction-squad",
+          "dollars": 3333.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=Or8jw2m6XFA"
+            }
+          ]
+        },
+        {
+          "name": "Ster",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 3450,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=SQDKsAyuDTo"
+            }
+          ]
+        },
+        {
+          "name": "Jarvis",
+          "squad": "is6-merchant-squad",
+          "dollars": 400,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/rC8nf1f2jnU"
+            }
+          ]
+        }
+      ],
+      "yanGained": 750,
+      "yanSpent": 700,
+      "teamDollars": 7883.33,
+      "points": 23540
+    },
+    {
+      "team": "Overdependant Luck",
+      "players": [
+        {
+          "name": "Meep",
+          "squad": "is6-perilous-game-squad",
+          "dollars": 3900,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/0UCqV8ClQdk"
+            }
+          ]
+        },
+        {
+          "name": "techuu",
+          "squad": "is6-tourist-squad",
+          "dollars": 7616,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=PdE_IMMhJok"
+            }
+          ]
+        },
+        {
+          "name": "grap",
+          "squad": "is6-tourist-squad",
+          "dollars": 1400,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/nubAy7RTGa8"
+            }
+          ]
+        }
+      ],
+      "yanGained": 3688.46,
+      "yanSpent": 3600,
+      "teamDollars": 13816,
+      "points": 38940
+    },
+    {
+      "team": "Gloriana",
+      "players": [
+        {
+          "name": "Darderion",
+          "squad": "is6-ground-breaching-operators",
+          "dollars": 6579,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=Xpk4mF-iRUU"
+            }
+          ]
+        },
+        {
+          "name": "Aizeroth",
+          "squad": "is6-high-ground-breaching-operators",
+          "dollars": 7552,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/mRy9QzbS2NI"
+            }
+          ]
+        },
+        {
+          "name": "lukas",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 7260.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/biXajiBHQ6o"
+            }
+          ]
+        }
+      ],
+      "yanGained": 2860,
+      "yanSpent": 2000,
+      "teamDollars": 22491.33,
+      "points": 68580
+    },
+    {
+      "team": "Team hou's fat ass",
+      "players": [
+        {
+          "name": "balgor",
+          "squad": "is6-perilous-game-squad",
+          "dollars": 2585.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/8bMdNDgB-vE"
+            }
+          ]
+        },
+        {
+          "name": "speed.of.light.",
+          "squad": "is6-proxy-squad",
+          "dollars": 3883.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/m7GL_ibP26Q"
+            }
+          ]
+        },
+        {
+          "name": "Hikari",
+          "squad": "is6-proxy-squad",
+          "dollars": 1883.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/sUtgSlOwHSQ"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1540,
+      "yanSpent": 1400,
+      "teamDollars": 8351.99,
+      "points": 23220
+    },
+    {
+      "team": "sten's mahjong addiction",
+      "players": [
+        {
+          "name": "d1sgraceee",
+          "squad": "is6-ground-breaching-operators",
+          "dollars": 6275,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/1CNweKdNa-A"
+            }
+          ]
+        },
+        {
+          "name": "Hiiro",
+          "squad": "is6-merchant-squad",
+          "dollars": 6237.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/dVXZTvDP8jQ"
+            }
+          ]
+        },
+        {
+          "name": "sten",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 3079,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/1nmXOyyzIZU"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1795,
+      "yanSpent": 1600,
+      "teamDollars": 16291.33,
+      "points": 46650
+    },
+    {
+      "team": "Swimsuit Haters",
+      "players": [
+        {
+          "name": "polymer",
+          "squad": "is6-tactical-destruction-squad",
+          "dollars": 6512,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://drive.google.com/file/d/1zkSzveHInZhpC0oCctY_o6gBmzy05UXM/view?usp=sharing"
+            }
+          ]
+        },
+        {
+          "name": "kev",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 5535.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/lyi88nrYz1Q"
+            }
+          ]
+        },
+        {
+          "name": "Bait",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 6160.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://drive.google.com/file/d/1hpzlfOZuptuKL3QCpM0uwV2JpJdV6r_K/view?usp=sharing"
+            }
+          ]
+        }
+      ],
+      "yanGained": 2925,
+      "yanSpent": 2300,
+      "teamDollars": 19007.66,
+      "points": 56590
+    },
+    {
+      "team": "Chuuni Pride",
+      "players": [
+        {
+          "name": "Ourple",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 2883.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/G-GWBxIP4E8"
+            }
+          ]
+        },
+        {
+          "name": "April",
+          "squad": "is6-proxy-squad",
+          "dollars": 4535.33,
+          "videos": [
+            {
+              "label": "Run 1",
+              "href": "https://youtu.be/Br3utNvXOjM"
+            },
+            {
+              "label": "Run 2",
+              "href": "https://youtu.be/R0D52XjApyI"
+            }
+          ]
+        },
+        {
+          "name": "Johnny",
+          "squad": "is6-merchant-squad",
+          "dollars": 5387.33,
+          "videos": [
+            {
+              "label": "Run 1",
+              "href": "https://youtu.be/YREEMqgWJ7c"
+            },
+            {
+              "label": "Run 2",
+              "href": "https://youtu.be/z7GDf9aSd58"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1080,
+      "yanSpent": 800,
+      "teamDollars": 13005.99,
+      "points": 36930
+    },
+    {
+      "team": "See the Light",
+      "players": [
+        {
+          "name": "natu",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 3308.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=ZMX5II7omG0"
+            }
+          ]
+        },
+        {
+          "name": "saba",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 4108.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtube.com/live/_-dOkxq982A?feature=share"
+            }
+          ]
+        },
+        {
+          "name": "黒",
+          "squad": "is6-tourist-squad",
+          "dollars": 0,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=WkDF58nqZwg"
+            }
+          ]
+        }
+      ],
+      "yanGained": 900,
+      "yanSpent": 400,
+      "teamDollars": 7816.66,
+      "points": 22860
+    },
+    {
+      "team": "The Best of Tomorrow",
+      "players": [
+        {
+          "name": "fiol",
+          "squad": "is6-tactical-assault-squad",
+          "dollars": 4108.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=p5aesc8efyc"
+            }
+          ]
+        },
+        {
+          "name": "urahara",
+          "squad": "is6-merchant-squad",
+          "dollars": 900,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/CiAMy9h0EXE?si=byxjjKH8HV-fLH_b"
+            }
+          ]
+        },
+        {
+          "name": "monika",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 2433.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/live/CsQhn9vaKks"
+            }
+          ]
+        }
+      ],
+      "yanGained": 660,
+      "yanSpent": 0,
+      "teamDollars": 7441.66,
+      "points": 19570
+    },
+    {
+      "team": "Sentinel Searchers",
+      "players": [
+        {
+          "name": "Aeph",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 1025,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/Y8uvsCE0g4Y"
+            }
+          ]
+        },
+        {
+          "name": "Boost4u",
+          "squad": "is6-high-ground-breaching-operators",
+          "dollars": 3250,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/TyOzeamTPvQ?is=cSOVBWgMEs5A_dEO"
+            }
+          ]
+        },
+        {
+          "name": "Halca",
+          "squad": "is6-tourist-squad",
+          "dollars": 5685.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtube.com/live/Awkl88vLE8o?feature=share"
+            }
+          ]
+        }
+      ],
+      "yanGained": 880,
+      "yanSpent": 0,
+      "teamDollars": 10860.33,
+      "points": 27900
+    },
+    {
+      "team": "쉐이야 그 주화 봐봐 (Sui, look at that Tongbao)",
+      "players": [
+        {
+          "name": "망각의그림자",
+          "squad": "is6-high-ground-breaching-operators",
+          "dollars": 3108.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/by-C5tR0LVo"
+            }
+          ]
+        },
+        {
+          "name": "Hijkstuv",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 3708.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/0gWHmfHcy8c"
+            }
+          ]
+        },
+        {
+          "name": "Drataniar",
+          "squad": "is6-proxy-squad",
+          "dollars": 6512.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/CHQ40fvJ_IE"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1750,
+      "yanSpent": 1500,
+      "teamDollars": 13728.99,
+      "points": 39580
+    },
+    {
+      "team": "ポン！チー！カン！",
+      "players": [
+        {
+          "name": "Hays",
+          "squad": "is6-high-ground-breaching-operators",
+          "dollars": 3658.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/119ldmWGjck?si=5tFcuSNnBkjqIAze"
+            }
+          ]
+        },
+        {
+          "name": "LuckyDice",
+          "squad": "is6-tourist-squad",
+          "dollars": 3037,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/dhazOk5f5TU"
+            }
+          ]
+        },
+        {
+          "name": "Glukhar",
+          "squad": "is6-tourist-squad",
+          "dollars": 5712.33,
+          "videos": [
+            {
+              "label": "Run 1",
+              "href": "https://youtu.be/Odfu0PMa4Go"
+            },
+            {
+              "label": "Run 2",
+              "href": "https://youtu.be/kLGbMe-mhZo"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1650,
+      "yanSpent": 1300,
+      "teamDollars": 13007.66,
+      "points": 38640
+    },
+    {
+      "team": "Post Morpheus until mods get involved",
+      "players": [
+        {
+          "name": "mm12",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 5737.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=XXDUGdjokFo"
+            }
+          ]
+        },
+        {
+          "name": "Mayonachi",
+          "squad": "is6-proxy-squad",
+          "dollars": 3277,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/53weksCz5wI?si=QskCKBGmupwU6Y1t"
+            }
+          ]
+        },
+        {
+          "name": "pedked",
+          "squad": "is6-tourist-squad",
+          "dollars": 3183.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/Zlo0wohyhyk"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1740,
+      "yanSpent": 1200,
+      "teamDollars": 12897.66,
+      "points": 38250
+    },
+    {
+      "team": "Yuri’s ex",
+      "players": [
+        {
+          "name": "3366",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 4185.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=WyeU_LQMA0Q"
+            }
+          ]
+        },
+        {
+          "name": "celeryi",
+          "squad": "is6-knowledge-squad",
+          "dollars": 2125,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.youtube.com/watch?v=4ybKtX-1Va4"
+            }
+          ]
+        },
+        {
+          "name": "Star Grubber",
+          "squad": "is6-merchant-squad",
+          "dollars": -800,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/y-FKZ8H46dI"
+            }
+          ]
+        }
+      ],
+      "yanGained": 850,
+      "yanSpent": 700,
+      "teamDollars": 6210.33
+    },
+    {
+      "team": "love is all",
+      "players": [
+        {
+          "name": "沧吟星海",
+          "squad": "is6-tourist-squad",
+          "dollars": 4308.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://b23.tv/JXZBuSb"
+            }
+          ]
+        },
+        {
+          "name": "奈奈",
+          "squad": "is6-proxy-squad",
+          "dollars": 5712.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.bilibili.com/video/BV1AdCWzNErD/"
+            }
+          ]
+        },
+        {
+          "name": "杨颜",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 6087.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://www.bilibili.com/video/BV1cqC1zoEYz/?vd_source=e4ce00d081051529629f50339c0d2ac3"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1550,
+      "yanSpent": 1300,
+      "teamDollars": 17007.99,
+      "points": 50960
+    },
+    {
+      "team": "Team KFY",
+      "players": [
+        {
+          "name": "yournicknm",
+          "squad": "is6-tactical-destruction-squad",
+          "dollars": 2000,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtube.com/live/Vypg6SpoKUU"
+            }
+          ]
+        },
+        {
+          "name": "Frost",
+          "squad": "is6-sui-regulator-squad",
+          "dollars": 1150,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/DmmSwJaT5pc"
+            }
+          ]
+        },
+        {
+          "name": "Kat",
+          "squad": "is6-tourist-squad",
+          "dollars": 3783.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/ASEW_vSEkAI"
+            }
+          ]
+        }
+      ],
+      "yanGained": 250,
+      "yanSpent": 0,
+      "teamDollars": 7633.33,
+      "points": 23180
+    },
+    {
+      "team": "Tourist Squad",
+      "players": [
+        {
+          "name": "Ferelli",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 5212.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/OL5_MQTd8fE"
+            }
+          ]
+        },
+        {
+          "name": "Popcorn",
+          "squad": "is6-high-ground-breaching-operators",
+          "dollars": 6285.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/Mc9Lbm-q4qk"
+            }
+          ]
+        },
+        {
+          "name": "Tenebris",
+          "squad": "is6-ground-breaching-operators",
+          "dollars": 3133.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/ivu0CLzYxjQ?si=dbstRXQuR-3qC49g"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1485,
+      "yanSpent": 1300,
+      "teamDollars": 15430.99,
+      "points": 42300
+    },
+    {
+      "team": "typical casual players",
+      "players": [
+        {
+          "name": "Maiya",
+          "squad": "is6-tactical-destruction-squad",
+          "dollars": 4100,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/MQRHZXcFgWk"
+            }
+          ]
+        },
+        {
+          "name": "Miwa",
+          "squad": "is6-tactical-assault-squad",
+          "dollars": 5910.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/odqJpR5IBGM"
+            }
+          ]
+        },
+        {
+          "name": "sweet_bitter",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 725,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/y5h995uz9K4"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1050,
+      "yanSpent": 0,
+      "teamDollars": 10935.33,
+      "points": 32490
+    }
+  ]
 }

@@ -1,0 +1,591 @@
+{
+  "categories": {
+    "Dragons": [
+      "Red",
+      "Green",
+      "White"
+    ],
+    "Numbers": [
+      "Dots",
+      "Symbols",
+      "Bamboo"
+    ]
+  },
+  "teams": [
+    {
+      "name": "Sakiko's Torture Chamber",
+      "players": [
+        {
+          "name": "SkyTearS#5252",
+          "discord": "lurkcastlee",
+          "intro": "",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "ramonR#3464",
+          "discord": "ramon_remata",
+          "intro": "sakichan is moe and I want to bully her",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "MindH4cker#8659",
+          "discord": "mindh4cker",
+          "intro": "MahJohn IS6",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Team hou's fat ass",
+      "players": [
+        {
+          "name": "Lasvossal#9807",
+          "discord": "hungerybalgor",
+          "intro": "I like Vendela",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        },
+        {
+          "name": "light#7438",
+          "discord": "speed.of.light.",
+          "intro": "the art channel was not a mistake",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "Vendela#6977",
+          "discord": "misshxkari",
+          "intro": "i got a crippling addiction to gacha games or something",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Co-Tree Braincells Left",
+      "players": [
+        {
+          "name": "Roselia#1874",
+          "discord": "MoonlightSNT",
+          "intro": "*I didn't asked him, sorry*",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        },
+        {
+          "name": "JustKong#5744",
+          "discord": "JustKong",
+          "intro": "No thought, head empty",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "KoriKurimu#1058",
+          "discord": "KoriKurimu",
+          "intro": "Strategy, Just on-the-spot problem solving with zero planning.",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Team Shuo me the money",
+      "players": [
+        {
+          "name": "Koo#1739",
+          "discord": "Koo8384",
+          "intro": "I am noob",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "ster#5161",
+          "discord": "stertsl",
+          "intro": "",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "Martin#0900",
+          "discord": "no_pay_intern",
+          "intro": "wage war against the entire tournament",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "sten's mahjong addiction",
+      "players": [
+        {
+          "name": "D1SGRACEEE#0589",
+          "discord": "d1sgraceee",
+          "intro": "sten kidnap this player from somewhere",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "DemonLemon#4008",
+          "discord": "hiiro1732",
+          "intro": "got forced to play by the team leader",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "sten#7947",
+          "discord": "qqsten",
+          "intro": "drunk",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Overdependant Luck",
+      "players": [
+        {
+          "name": "Meep#1196",
+          "discord": "meep3596",
+          "intro": "Most delusional coping goldenglow fan in NA",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "techuu#0068",
+          "discord": "gigi.murin.fan",
+          "intro": "A 7 year old we picked up off the streets",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "grap#3445",
+          "discord": "grape0",
+          "intro": "An Arknights fanartist and Suibling lover",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "We're In Big Debt",
+      "players": [
+        {
+          "name": "LAurentINna#3514",
+          "discord": "bl4kep",
+          "intro": "Unpopular scammer",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Natsukoi#8522",
+          "discord": "natsukoii_",
+          "intro": "Fraud ass larper",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "Zephs#4458",
+          "discord": "xzephs",
+          "intro": "I sleep",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        }
+      ]
+    },
+    {
+      "name": "Lemuen's Luxury Milk Stand",
+      "players": [
+        {
+          "name": "Rain#0770",
+          "discord": "rainvaporeon",
+          "intro": "raidian solo proxy one trick",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Ryo#9586",
+          "discord": "ryo_gunhildr_251",
+          "intro": "Andreanana - Certified Girlkisser",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "枫#3565",
+          "discord": "mapleofthelake",
+          "intro": "D-list AKtuber",
+          "picks": {"Dragons": "Green", "Numbers": "Dots"}
+        }
+      ]
+    },
+    {
+      "name": "Bingo Bonge Basslinelovers",
+      "players": [
+        {
+          "name": "ArKNP23#4410",
+          "discord": "arknp23",
+          "intro": "Metalgear Rising professional, knows how to line it up",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "NightEdge#5969",
+          "discord": "nightedge_2709",
+          "intro": "abandoned account",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "Azen#2466",
+          "discord": "asnasdh",
+          "intro": "I love Lappland but converted to Bassline",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "Mr. No Bean",
+      "players": [
+        {
+          "name": "NiceshotMate#8937",
+          "discord": "penguin_0547",
+          "intro": "Penguin",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Celestia#5170",
+          "discord": "notjan_.",
+          "intro": "Jan",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "Celestia#5170",
+          "discord": "ooftown",
+          "intro": "ooftown",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        }
+      ]
+    },
+    {
+      "name": "KYS",
+      "players": [
+        {
+          "name": "Ikeda#7903",
+          "discord": "@aoyama5120",
+          "intro": "competitive racer",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Ixalia#3306",
+          "discord": "@beeegnerd",
+          "intro": "questionable gymbro",
+          "picks": {"Dragons": "Green", "Numbers": "Dots"}
+        },
+        {
+          "name": "DegenPlapper#0388",
+          "discord": "@kz_kitsune_dc",
+          "intro": "chronic weeb",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Gloriana",
+      "players": [
+        {
+          "name": "めいせいのおう#2790",
+          "discord": "Darderion",
+          "intro": "Faust knows all outcomes; Contessa always wins; Our team's Blue Box shall not be conquered! (Minor leaks are within expectations)",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Aizeroth#9504",
+          "discord": "Aizeroth",
+          "intro": "Manticore alter waiting room",
+          "picks": {"Dragons": "Green", "Numbers": "Dots"}
+        },
+        {
+          "name": "Lukas#3773",
+          "discord": "lukas05125",
+          "intro": "90% larp and 10% actual practice is basically all the preparation I have when it comes to IS6",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit Haters",
+      "players": [
+        {
+          "name": "polymer#6737",
+          "discord": "polymer1281",
+          "intro": "Check out Team FUK's clear of end2a on Bait's youtube channel!",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Bait#0869",
+          "discord": "kevthink",
+          "intro": "hi I’m getting carried :D",
+          "picks": {"Dragons": "Green", "Numbers": "Dots"}
+        },
+        {
+          "name": "MesYukei#7862",
+          "discord": "Baittomeuser",
+          "intro": "Say NO to time limits",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Chuuni Pride",
+      "players": [
+        {
+          "name": "Ourple#0908",
+          "discord": "ourple0908",
+          "intro": "Just want to do well to help promote my IS6 guide",
+          "picks": {"Dragons": "Red", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "四月#1662",
+          "discord": "april_cloudless",
+          "intro": "the sword",
+          "picks": {"Dragons": "Green", "Numbers": "Dots"}
+        },
+        {
+          "name": "Johnny#2755",
+          "discord": "johnnyak47",
+          "intro": "If I don't wield the sword, I can't protect you. If I keep wielding the sword, I can't embrace you.",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "\"See the Light\"",
+      "players": [
+        {
+          "name": "natu#9382",
+          "discord": "natu",
+          "intro": "This is my first time participating in the tournament. I want to demonstrate a consistent performance.",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "Sabamaru#5122",
+          "discord": "Saba.",
+          "intro": "I am just a fish",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "黒#2873",
+          "discord": "黒…",
+          "intro": "I hate Leisures.\nI love Scout.\nCan you listen？Sui’s garden.",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "Sentinel Searchers",
+      "players": [
+        {
+          "name": "Aeph#4030",
+          "discord": "Aeph",
+          "intro": "the player thats about to take every good draft and die 🤤",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "Boost4u#7074",
+          "discord": "Boost4u",
+          "intro": "Are there any horn mains left? 🫠 (<- Probably some emote from Discord like KoGiHot)",
+          "picks": {"Dragons": "White", "Numbers": "Dots"}
+        },
+        {
+          "name": "Halca#0350",
+          "discord": "Halca",
+          "intro": "Time to troll 😭",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "The Best of Tomorrow",
+      "players": [
+        {
+          "name": "Fiol#3551",
+          "discord": "fioru__",
+          "intro": "Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki Saki",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "askindezt#4531",
+          "discord": "uraharacrimson",
+          "intro": "Light was the meaning to everything",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Jlcm10000#6907",
+          "discord": "justmorbnika",
+          "intro": "Bait please use thorns in a no relic run",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "쉐이야 그 주화 봐봐 (Sui, look at that Tongbao)",
+      "players": [
+        {
+          "name": "망각의그림자#9005",
+          "discord": "yeonhwa__.",
+          "intro": "레이퀘스트도추가해주세요제발요\n(PleaseaddRaybiasbonusplease!)",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Hijkstuv#6619",
+          "discord": "hijkstuv",
+          "intro": "대한민국 군인은 과연 계원에서 살아남을 수 있을 것인가\n(Can a ROK army be able to survive in a Sui's garden)",
+          "picks": {"Dragons": "Red", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "Drataniar#3810",
+          "discord": "drataniar",
+          "intro": "서리별과 레드를 좋아하는데 서리별은 아직 안 나온 관계로 레드와 함께 계원을 탐험하겠습니다!\n(I like Frostnova and Red, but since Frostnova hasn't been playable yet, I'm going to explore Sui's garden with Red!)",
+          "picks": {"Dragons": "White", "Numbers": "Dots"}
+        }
+      ]
+    },
+    {
+      "name": "ポン！チー！カン！",
+      "players": [
+        {
+          "name": "Hays#0413",
+          "discord": "martahays",
+          "intro": "三色同刻、大好き！",
+          "picks": {"Dragons": "White", "Numbers": "Dots"}
+        },
+        {
+          "name": "LuckyDice#8575",
+          "discord": "dice_is_ecid",
+          "intro": "「ポン！チー！カン！」の「チー」を担当しています。かわいいチームメンバーたちと一緒に挑戦します。",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Glukhar#1195",
+          "discord": "air6798",
+          "intro": "役満狙って頑張ります！！",
+          "picks": {"Dragons": "Red", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Post Morpheus until mods get involved",
+      "players": [
+        {
+          "name": "mm12#1562",
+          "discord": "ak_mm12",
+          "intro": "newbie is6 player trying to challenge a tourney",
+          "picks": {"Dragons": "White", "Numbers": "Dots"}
+        },
+        {
+          "name": "Mayonachi#6599",
+          "discord": "mayonachi",
+          "intro": "Koyori",
+          "picks": {"Dragons": "Red", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "pedked#1782",
+          "discord": "pknine",
+          "intro": "goat",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "Yuri’s ex",
+      "players": [
+        {
+          "name": "aritre#8970",
+          "discord": "Willy108(known as 3366)",
+          "intro": "Hello, I'm 3366. It is pronounced \"3366\". I look forward to participating in SMH 🏃‍♂️‍➡️.",
+          "picks": {"Dragons": "White", "Numbers": "Dots"}
+        },
+        {
+          "name": "Unlvck#1787",
+          "discord": "Celeryi",
+          "intro": "melkweg childs pacifist palmer fuchs norris nauls bennings drake saber blair mcready",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        },
+        {
+          "name": "靥#2428",
+          "discord": "star_grubber",
+          "intro": "I’m Star or Grubbie\n\nFeel free to send yuri in dms",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        }
+      ]
+    },
+    {
+      "name": "love is all",
+      "players": [
+        {
+          "name": "奈奈#5770",
+          "discord": "piaomiao0180",
+          "intro": "love is all",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "沧吟星海#2970",
+          "discord": "tyyzccb",
+          "intro": "love is all",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "杨颜#7597",
+          "discord": "aitx0412",
+          "intro": "love is all",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Team KFY",
+      "players": [
+        {
+          "name": "yournicknm#3822",
+          "discord": "yournicknm",
+          "intro": "",
+          "picks": {"Dragons": "Green", "Numbers": "Dots"}
+        },
+        {
+          "name": "Frost#918458",
+          "discord": "Frost",
+          "intro": "",
+          "picks": {"Dragons": "Red", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Kat#1658",
+          "discord": "Kat",
+          "intro": "",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "Tourist Squad",
+      "players": [
+        {
+          "name": "Ferelli#6636",
+          "discord": "ferelli",
+          "intro": "Just a 4 star player in a 6 star world, trying to get off Mr. Sui's Wild Ride",
+          "picks": {"Dragons": "Green", "Numbers": "Symbols"}
+        },
+        {
+          "name": "Popcorn#1892",
+          "discord": "1.w.o.w.1",
+          "intro": "Mmm... popcorn.",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "Tenebris#6510",
+          "discord": "Tenebris (ricorn)",
+          "intro": "Washed player, logos and ethan are my GOATs",
+          "picks": {"Dragons": "White", "Numbers": "Bamboo"}
+        }
+      ]
+    },
+    {
+      "name": "typical casual players",
+      "players": [
+        {
+          "name": "MesYukei#2864",
+          "discord": "sleepknights",
+          "intro": "",
+          "picks": {"Dragons": "White", "Numbers": "Symbols"}
+        },
+        {
+          "name": "M#0398",
+          "discord": "mmiwa",
+          "intro": "",
+          "picks": {"Dragons": "Red", "Numbers": "Dots"}
+        },
+        {
+          "name": "ILuvCuteElfGirls#1998",
+          "discord": "sweet_bitter1701",
+          "intro": "",
+          "picks": {"Dragons": "Green", "Numbers": "Bamboo"}
+        }
+      ]
+    }
+  ]
+}

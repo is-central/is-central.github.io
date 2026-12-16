@@ -1,0 +1,108 @@
+{
+  "categories": {
+    "Dragons": [
+      "Red",
+      "Green",
+      "White"
+    ],
+    "Numbers": [
+      "Dots",
+      "Symbols",
+      "Bamboo"
+    ]
+  },
+  "teams": [
+    {
+      "name": "Bingo Bonge Basslinelovers",
+      "players": [
+        {
+          "name": "ArKNP23#4410",
+          "discord": "arknp23",
+          "intro": "Metalgear Rising professional, knows how to line it up",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "NightEdge#5969",
+          "discord": "nightedge_2709",
+          "intro": "abandoned account",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "Azen#2466",
+          "discord": "asnasdh",
+          "intro": "I love Lappland but converted to Bassline",
+          "picks": {"Dragons": "", "Numbers": ""}
+        }
+      ]
+    },
+    {
+      "name": "Gloriana",
+      "players": [
+        {
+          "name": "めいせいのおう#2790",
+          "discord": "Darderion",
+          "intro": "Faust knows all outcomes; Contessa always wins; Our team's Blue Box shall not be conquered! (Minor leaks are within expectations)",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "Aizeroth#9504",
+          "discord": "Aizeroth",
+          "intro": "Manticore alter waiting room",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "Lukas#3773",
+          "discord": "lukas05125",
+          "intro": "90% larp and 10% actual practice is basically all the preparation I have when it comes to IS6",
+          "picks": {"Dragons": "", "Numbers": ""}
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit Haters",
+      "players": [
+        {
+          "name": "polymer#6737",
+          "discord": "polymer1281",
+          "intro": "Check out Team FUK's clear of end2a on Bait's youtube channel!",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "Bait#0869",
+          "discord": "kevthink",
+          "intro": "hi I’m getting carried :D",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "MesYukei#7862",
+          "discord": "Baittomeuser",
+          "intro": "Say NO to time limits",
+          "picks": {"Dragons": "", "Numbers": ""}
+        }
+      ]
+    },
+    {
+      "name": "love is all",
+      "players": [
+        {
+          "name": "奈奈#5770",
+          "discord": "piaomiao0180",
+          "intro": "love is all",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "沧吟星海#2970",
+          "discord": "tyyzccb",
+          "intro": "love is all",
+          "picks": {"Dragons": "", "Numbers": ""}
+        },
+        {
+          "name": "杨颜#7597",
+          "discord": "aitx0412",
+          "intro": "love is all",
+          "picks": {"Dragons": "", "Numbers": ""}
+        }
+      ]
+    }
+  ]
+}

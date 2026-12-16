@@ -1,0 +1,28 @@
+---
+title: Sui's Mahjong House Qualified Players
+description: Meet the teams taking part in Sui's Mahjong House.
+tableOfContents: false
+---
+
+import LanguageSwitcher from '../../../../../components/LanguageSwitcher.astro';
+
+import TeamDirectory from '../../../../../components/Events/TeamDirectory.astro';
+import data from '../../_data/suis-mahjong-house/preliminary_teams.json';
+
+
+<div class="back-button-container">
+  <a href="/events/en/suis-mahjong-house/overview/" class="back-button">
+    <span class="back-arrow">←</span>
+    <span class="back-text">Back to Tournament page</span>
+  </a>
+</div>
+
+<LanguageSwitcher />
+
+<TeamDirectory
+  data={data}
+  theme="IS6"
+  tournamentName="Sui's Mahjong House"
+  tournamentPhase="Preliminary Round"
+  introMessage="75 players, in teams of three, have gathered around a mahjong table somewhere on these vast lands..."
+/>
