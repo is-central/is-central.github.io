@@ -26,7 +26,7 @@ export interface Save {
 }
 export interface PullResult { id: string; r: number; bannerPull: number }
 
-export const COST = 10;
+export const COST = 60;
 export const BASE6 = 0.02;
 export const BASE5 = 0.08;
 export const BASE4 = 0.5;
