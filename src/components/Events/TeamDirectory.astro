@@ -1,0 +1,261 @@
+---
+const THEMES = {
+  IS2: '#FBC02D',
+  IS3: '#3949AB',
+  IS4: '#64B5F6',
+  IS5: '#B71C1C',
+  IS6: '#EC407A',
+} as const;
+
+interface Player {
+  name: string;
+  discord?: string;
+  intro?: string;
+  /** Category name -> chosen option, e.g. { "Dragons": "Red" } */
+  picks?: Record<string, string>;
+}
+
+// All other text on the component. Override any of these on non-English pages.
+const DEFAULT_LABELS = {
+  searchLabel: 'Find a team or player',
+  searchPlaceholder: 'Search teams and players…',
+  showingAll: 'Showing all {total} teams',
+  showingSome: 'Showing {visible} of {total} teams',
+  noResults: 'No such teams or players found, try something else!',
+  noIntro: 'No introduction provided.',
+  player: 'PLAYER',
+};
+
+interface Props {
+  data: {
+    /** Category name -> allowed options. Leave out if there are none. */
+    categories?: Record<string, string[]>;
+    teams: { name: string; players: Player[] }[];
+  };
+  theme: keyof typeof THEMES;
+  tournamentName: string;
+  tournamentPhase: string;
+  introMessage: string;
+  title?: string;
+  labels?: Partial<typeof DEFAULT_LABELS>;
+  /** Translations for category and option names, e.g. { Dragons: '삼원패' } */
+  terms?: Record<string, string>;
+  /** Show the #1234 part of in-game names */
+  showNumbers?: boolean;
+}
+
+const {
+  data,
+  theme,
+  tournamentName,
+  tournamentPhase,
+  introMessage,
+  title = 'Meet the teams',
+  labels,
+  terms = {},
+  showNumbers = false,
+} = Astro.props;
+
+const text = { ...DEFAULT_LABELS, ...labels };
+const term = (word: string) => terms[word] ?? word;
+
+const color = THEMES[theme];
+if (!color) {
+  throw new Error(`TeamDirectory: unknown theme "${theme}". Use one of: ${Object.keys(THEMES).join(', ')}.`);
+}
+
+const categories = data.categories ?? {};
+
+// Fail the build on typos instead of silently showing a wrong or missing pick.
+for (const team of data.teams) {
+  for (const player of team.players) {
+    for (const [category, option] of Object.entries(player.picks ?? {})) {
+      if (!option) continue;
+      if (!categories[category]?.includes(option)) {
+        throw new Error(
+          `TeamDirectory: ${player.name} (${team.name}) has "${category}: ${option}", which is not listed in "categories".`
+        );
+      }
+    }
+  }
+}
+
+function normalizedName(name: string) {
+  return name.replace(/#\d+$/, '').toLocaleLowerCase().replace(/[^\p{L}]/gu, '');
+}
+
+// True when the Discord name is different enough from the game name to show both.
+function namesDiffer(gameName: string, discordName: string) {
+  const a = normalizedName(gameName), b = normalizedName(discordName);
+  if (!a || !b || a === b || (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a)))) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 0; i < a.length; i++) {
+    const next = [i + 1];
+    for (let j = 0; j < b.length; j++) {
+      next.push(Math.min(next[j] + 1, prev[j + 1] + 1, prev[j] + (a[i] === b[j] ? 0 : 1)));
+    }
+    prev = next;
+  }
+  return prev[b.length] / Math.max(a.length, b.length) > 0.35;
+}
+
+function displayName({ name, discord }: Player) {
+  const shown = showNumbers ? name : name.replace(/#\d+$/, '');
+  return discord && namesDiffer(name, discord) ? `${shown} / ${discord}` : shown;
+}
+
+// Picks in the order the categories are declared in the JSON.
+function picksOf(player: Player) {
+  return Object.keys(categories)
+    .map((category) => [category, player.picks?.[category]] as const)
+    .filter((pick): pick is readonly [string, string] => Boolean(pick[1]));
+}
+
+const sortKey = (name: string) => name.replace(/[<>]/g, '');
+const teams = [...data.teams].sort((a, b) =>
+  sortKey(a.name).localeCompare(sortKey(b.name), undefined, { sensitivity: 'base' })
+);
+
+const searchText = (team: (typeof teams)[number]) =>
+  [
+    team.name,
+    ...team.players.flatMap((player) => [
+      player.name,
+      player.discord ?? '',
+      ...picksOf(player).map(([category, option]) => `${term(category)}: ${term(option)}`),
+    ]),
+  ]
+    .join(' ')
+    .toLocaleLowerCase();
+---
+
+<team-directory
+  class="player-directory not-content"
+  style={`--theme: ${color}`}
+  data-showing-all={text.showingAll}
+  data-showing-some={text.showingSome}
+>
+  <div class="directory-heading">
+    <span class="directory-eyebrow">{tournamentName} · {tournamentPhase}</span>
+    <h2>{title}</h2>
+    <p>{introMessage}</p>
+  </div>
+
+  <label class="directory-search">
+    {text.searchLabel}
+    <input type="search" placeholder={text.searchPlaceholder} autocomplete="off" />
+  </label>
+  <p class="team-count" aria-live="polite">{text.showingAll.replace('{total}', String(teams.length))}</p>
+
+  <div class="team-list">
+    {teams.map((team, index) => (
+      <details class="team-card" data-search={searchText(team)}>
+        <summary>
+          <span class="team-tile">{String(index + 1).padStart(2, '0')}</span>
+          <span class="team-summary">
+            <span class="team-name">{team.name}</span>
+            <span class="team-players">{team.players.map(displayName).join(' · ')}</span>
+          </span>
+          <span class="team-toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="player-grid">
+          {team.players.map((player, i) => (
+            <article class="player-card">
+              <span class="player-number">{text.player} {String(i + 1).padStart(2, '0')}</span>
+              <h3>{displayName(player)}</h3>
+              {picksOf(player).length > 0 && (
+                <dl class="player-picks">
+                  {picksOf(player).map(([category, option]) => (
+                    <div>
+                      <dt>{term(category)}</dt>
+                      <dd>{term(option)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {player.intro
+                ? <p>{player.intro}</p>
+                : <p class="no-intro">{text.noIntro}</p>}
+            </article>
+          ))}
+        </div>
+      </details>
+    ))}
+  </div>
+  <p class="no-teams" hidden>{text.noResults}</p>
+</team-directory>
+
+<script>
+  // A custom element keeps each directory's search separate, even with several on one page.
+  class TeamDirectory extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      const cards = [...this.querySelectorAll<HTMLDetailsElement>('.team-card')];
+      const count = this.querySelector('.team-count')!;
+      const empty = this.querySelector<HTMLElement>('.no-teams')!;
+
+      input.oninput = () => {
+        const query = input.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+          const matches = card.dataset.search!.includes(query);
+          card.hidden = !matches;
+          if (matches) visible++;
+        }
+        const template = query ? this.dataset.showingSome! : this.dataset.showingAll!;
+        count.textContent = template
+          .replace('{visible}', String(visible))
+          .replace('{total}', String(cards.length));
+        empty.hidden = visible !== 0;
+      };
+    }
+  }
+  if (!customElements.get('team-directory')) customElements.define('team-directory', TeamDirectory);
+</script>
+
+<style>
+  .player-directory {
+    /* Theme colour adjusted so small text stays readable on the page background */
+    --theme-text: color-mix(in srgb, var(--theme) 65%, white);
+    display: block;
+    max-width: 860px;
+    margin: 2rem auto;
+  }
+  :global([data-theme='light']) .player-directory { --theme-text: color-mix(in srgb, var(--theme) 55%, black); }
+
+  .directory-heading { padding: 1.65rem; border: 1px solid color-mix(in srgb, var(--theme) 35%, var(--sl-color-gray-5)); border-radius: 14px; background: linear-gradient(125deg, color-mix(in srgb, var(--theme) 13%, var(--sl-color-bg)), var(--sl-color-bg)); }
+  .directory-heading h2 { margin: .45rem 0 0; font-size: 1.9rem; line-height: 1.2; color: var(--sl-color-white); }
+  .directory-heading p { margin: .5rem 0 0; color: var(--sl-color-gray-2); }
+  .directory-eyebrow { text-transform: uppercase; }
+  .directory-eyebrow, .player-number { color: var(--theme-text); font-size: .7rem; font-weight: 750; letter-spacing: .12em; }
+  .directory-search { display: block; margin-top: 1.5rem; color: var(--sl-color-gray-2); font-weight: 600; font-size: .85rem; }
+  .directory-search input { display: block; width: 100%; margin-top: .4rem; border: 1px solid var(--sl-color-gray-5); border-radius: 9px; background: var(--sl-color-bg); color: var(--sl-color-text); padding: .7rem .85rem; font: inherit; }
+  .directory-search input:focus { outline: 2px solid var(--theme); outline-offset: 2px; }
+  .team-count { margin: .75rem 0; color: var(--sl-color-gray-3); font-size: .8rem; }
+  .team-list { display: grid; gap: .65rem; }
+  .team-card { margin: 0; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; background: var(--sl-color-bg-nav); overflow: hidden; }
+  .team-card[open] { border-color: color-mix(in srgb, var(--theme) 60%, var(--sl-color-gray-5)); }
+  .team-card summary { display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem; cursor: pointer; list-style: none; }
+  .team-card summary::-webkit-details-marker { display: none; }
+  .team-card summary:focus-visible { outline: 2px solid var(--theme); outline-offset: -3px; }
+  .team-tile { display: grid; place-items: center; width: 2.6rem; height: 3rem; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--theme-text); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--theme) 30%, transparent); color: var(--theme-text); font-weight: 800; }
+  .team-summary { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: .2rem; }
+  .team-name { color: var(--sl-color-white); font-size: 1.04rem; font-weight: 700; overflow-wrap: anywhere; }
+  .team-players { color: var(--sl-color-gray-3); font-size: .8rem; overflow-wrap: anywhere; }
+  .team-toggle { color: var(--theme-text); font-size: 1.5rem; line-height: 1; }
+  .team-card[open] .team-toggle { transform: rotate(45deg); }
+  .player-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0 1rem 1rem; }
+  .player-card { min-width: 0; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 9px; background: var(--sl-color-bg); }
+  .player-card h3 { margin: .35rem 0 .6rem; font-size: 1rem; line-height: 1.3; color: var(--sl-color-white); overflow-wrap: anywhere; }
+  .player-card p { margin: 0; color: var(--sl-color-gray-2); font-size: .88rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .player-card .no-intro { color: var(--sl-color-gray-3); font-style: italic; }
+  .player-picks { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .7rem; }
+  .player-picks div { display: flex; gap: .3rem; padding: .15rem .55rem; border: 1px solid color-mix(in srgb, var(--theme) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--theme) 12%, transparent); font-size: .72rem; }
+  .player-picks dt { color: var(--sl-color-gray-2); }
+  .player-picks dd { margin: 0; color: var(--sl-color-white); font-weight: 700; }
+  @media (max-width: 650px) {
+    .player-grid { grid-template-columns: 1fr; }
+    .team-card summary { gap: .7rem; }
+    .directory-heading { padding: 1.15rem; }
+  }
+</style>

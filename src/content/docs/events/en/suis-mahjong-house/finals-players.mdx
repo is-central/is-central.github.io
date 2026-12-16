@@ -1,0 +1,28 @@
+---
+title: Sui's Mahjong House Finals Players
+description: Meet the teams that made it to the finals in Sui's Mahjong House.
+tableOfContents: false
+---
+
+import LanguageSwitcher from '../../../../../components/LanguageSwitcher.astro';
+
+import TeamDirectory from '../../../../../components/Events/TeamDirectory.astro';
+import data from '../../_data/suis-mahjong-house/finals_teams.json';
+
+
+<div class="back-button-container">
+  <a href="/events/en/suis-mahjong-house/overview/" class="back-button">
+    <span class="back-arrow">←</span>
+    <span class="back-text">Back to Tournament page</span>
+  </a>
+</div>
+
+<LanguageSwitcher />
+
+<TeamDirectory
+  data={data}
+  theme="IS6"
+  tournamentName="Sui's Mahjong House"
+  tournamentPhase="Finals Round"
+  introMessage="12 players, 4 teams, advance to the finals."
+/>
