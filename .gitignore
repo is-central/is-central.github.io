@@ -24,3 +24,5 @@ pnpm-debug.log*
 _credentials.json
 
 __pycache__
+# Claude Code local config
+.claude/

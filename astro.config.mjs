@@ -66,6 +66,10 @@ export default defineConfig({
           label: 'Sui\'s Garden of Grotesqueries (IS6)',
           link: '/is6-sui/overview/',
         },
+        {
+          label: 'The Black Flow of the Drowning Seekers (IS7)',
+          link: '/is7-black-flow/overview/',
+        },
       ],
     }),
   ],

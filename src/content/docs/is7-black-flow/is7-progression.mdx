@@ -1,0 +1,490 @@
+---
+title: IS7 Progression Guide
+description: TODO — one-sentence summary of what this guide gets the reader to (e.g. max Mechanist and clear D10+).
+---
+
+import { Aside, Badge, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import nodeExit from '../../../assets/is7-black-flow/node-exit.webp';
+import nodeExitYellow from '../../../assets/is7-black-flow/node-exit-yellow.webp';
+import nodeMechanistShop from '../../../assets/is7-black-flow/node-mechanist-shop.webp';
+import nodeBirdview from '../../../assets/is7-black-flow/node-birdview-point.webp';
+import nodeResidentHq from '../../../assets/is7-black-flow/node-resident-hq.webp';
+import nodeEmergencyAid from '../../../assets/is7-black-flow/node-emergency-aid.webp';
+
+{/*
+  ============================================================
+  TEMPLATE NOTES (delete this block when done)
+  - Everything marked TODO is a placeholder. Search the file for "TODO".
+  - Images: drop files in src/assets/is7-black-flow/ (NOT public/) so Astro
+    converts them to webp and resizes them at build time. Reference them with
+    a relative path, and swap each <div class="is-figure-placeholder"> for an
+    <figure class="is-figure"> block (example at the bottom of this note).
+  - Shared styles (roadmap, figures, legend, tracker) live in
+    src/styles/custom.css under "IS7 progression guide".
+  - Figure example:
+      <figure class="is-figure">
+        ![Alt text](../../../assets/is7-black-flow/your-image.png)
+        <figcaption>Caption text.</figcaption>
+      </figure>
+  ============================================================
+*/}
+
+<div class="back-button-container">
+  <a href="/is7-black-flow/overview/" class="back-button">
+    <span class="back-arrow">←</span>
+    <span class="back-text">Back to IS7 Overview</span>
+  </a>
+</div>
+
+---
+
+Welcome to the IS7 Progression Guide for **The Black Flow of the Drowning Seekers**. This guide is for players who want to finish Mechanist's progression and get to the point where they can farm D10, the most efficient difficulty for the reward track. It also covers each of the three endings.
+
+## Roadmap
+
+Each step unlocks something for Mechanist. Click a step to jump to its section.
+
+<ol class="is-roadmap">
+  <li>
+    <a href="#preparation">
+      <span class="is-roadmap-diff">D0</span>
+      <span class="is-roadmap-title">Preparation</span>
+      <span class="is-roadmap-unlock">TODO — e.g. Unlock Mechanist</span>
+    </a>
+  </li>
+  <li>
+    <a href="#milestone-1-difficulty-x">
+      <span class="is-roadmap-diff">D?</span>
+      <span class="is-roadmap-title">Milestone 1</span>
+      <span class="is-roadmap-unlock">TODO — e.g. Elite 2</span>
+    </a>
+  </li>
+  <li>
+    <a href="#milestone-2-difficulty-x">
+      <span class="is-roadmap-diff">D?</span>
+      <span class="is-roadmap-title">Milestone 2</span>
+      <span class="is-roadmap-unlock">TODO — e.g. Proficiencies</span>
+    </a>
+  </li>
+  <li>
+    <a href="#milestone-3-difficulty-x">
+      <span class="is-roadmap-diff">D?</span>
+      <span class="is-roadmap-title">Milestone 3</span>
+      <span class="is-roadmap-unlock">TODO — e.g. Masteries / Module</span>
+    </a>
+  </li>
+  <li>
+    <a href="#expansion-i">
+      <span class="is-roadmap-diff">Exp. I</span>
+      <span class="is-roadmap-title">Expansion I</span>
+      <span class="is-roadmap-unlock">TODO</span>
+    </a>
+  </li>
+</ol>
+
+---
+
+## Preparation
+
+### Progression Tree
+
+Before your first serious run, spend your tree points along the two paths circled below:
+
+<figure class="is-figure">
+![IS7 progression tree with two paths circled: path 1 along the bottom, path 2 along the top.](../../../assets/is7-black-flow/progression-tree.webp)
+<figcaption>Path 1 unlocks Scout and selling in shops. Path 2 unlocks Wander into Wonderland and shop refreshes.</figcaption>
+</figure>
+
+<Steps>
+
+1. **Path 1:** unlock Scout and the ability to sell items in shops.
+
+2. **Path 2:** go up to unlock the Wander into Wonderland node and the ability to refresh shops.
+
+3. **Theme squads:** keep going right and unlock the four theme squads in this order:
+   1. Multilateral Trade (shop squad)
+   2. Civilization (Practopia squad)
+   3. Pioneer (free artifact)
+   4. Geological Survey
+
+</Steps>
+
+### Special Mission Tape
+
+If you fail a run on D3 or below, you get the **Special Mission Tape**. It gives your allied units +40% ATK, HP and DEF, and gives you +20% EXP gain.
+
+<figure class="is-figure">
+![The Special Mission Tape relic.](../../../assets/is7-black-flow/mission-tape.webp)
+</figure>
+
+<Aside type="tip" title="Get the tape on purpose">
+Start a throwaway run, pick your starting vouchers, then abandon it. Abandoning after the vouchers counts as a real loss, so you start your next run with the tape.
+</Aside>
+
+### Squad and Starters
+
+IS7 has a lot of good starting options. For your first run, we recommend:
+
+- **Squad:** Support Squad, for +20 ingots and +2 Hope.
+- **Starters:** Gummy, Click and Wiš'adel (the good old IS5 trio).
+- **Alternative starters:** Myrtle, Deepcolor and Wang.
+
+<figure class="is-figure">
+![Starting squad selection screen.](../../../assets/is7-black-flow/starter-squad.webp)
+</figure>
+
+### Reading the Map
+
+Like IS6's Wonderland, each IS7 floor is a grid you move across one node at a time. The twist is that **artifacts change how you can move**. The layout changes every run; here is an example:
+
+<figure class="is-figure">
+![Example IS7 floor map.](../../../assets/is7-black-flow/map-example.webp)
+<figcaption>The big green icon (top right) is the Exit. The number in the top-right corner (6 here) is how many steps you have left.</figcaption>
+</figure>
+
+- **Exit:** the usual way to the next floor. Leaving through it also gives you an artifact for moving on the next floor.
+- **Steps:** each move costs a step. When you run out, the **Hunt** starts.
+- **Hunt:** a series of dangerous fights with no good rewards. It also gives you 1 fewer step on the next floor, and you miss the Exit's artifact. Avoid it.
+
+<Aside type="caution" title="Count your steps">
+With 1 step left, your next move must be onto the Exit. Any other node uses your last step, and the Hunt starts once you clear it.
+</Aside>
+
+As a general rule, avoid empty steps: try to land on a node with something on it every time you move. It depends on the map, but it's a good default.
+
+### Item Types
+
+Besides normal relics, your inventory holds three IS7-specific item types:
+
+<div class="is-tracker">
+
+| Item | What it does |
+| ---- | ------------ |
+| **Artifacts** | Give you more ways to move across the map. |
+| **Natives** | Do nothing on their own, but their value grows with certain actions. Sell them in a shop for ingots. |
+| **Conceptuals** | Used together with artifacts; give you resources when you move with them. |
+
+</div>
+
+## Types of Node
+
+On top of the usual IS nodes, IS7 adds these:
+
+<div class="is-card-grid">
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeExit} alt="Green Exit node icon." width={96} densities={[1, 2]} />
+      <span class="is-card-title">Exit</span>
+    </div>
+
+Takes you to the next floor and gives you an artifact for moving. The most common way to leave a floor.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeExitYellow} alt="Yellow Exit node icon." width={96} densities={[1, 2]} />
+      <span class="is-card-title">Yellow Exit</span>
+    </div>
+
+Like a normal Exit, but your remaining steps carry over to the next floor. Usually better than a green Exit.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeMechanistShop} alt="Obscure Trader node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Obscure Trader</span>
+    </div>
+
+Mechanist's shop. Unlike the Rogue Trader, it sells artifacts, Natives and Conceptuals for ingots. It's also where you use **Seeds**, which become either a buff for your next run or items for the current one.
+
+**Priority:** visit early; it's usually your first goal on a new run.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeBirdview} alt="Birdview Point node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Birdview Point</span>
+    </div>
+
+Doesn't cost a step to enter, and reveals the nodes around it.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeResidentHq} alt="Resident Headquarter node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Resident Headquarter</span>
+    </div>
+
+An Emergency combat with a fixed stage: F1–2 share one map and F3–6 share another. It pays better than a normal Emergency combat on average, because the stage has a chest you can open for 50 DP for a random item.
+
+While the Headquarter is on the map, **Residents** roam the floor. Each step you take, they move, and the node they occupy becomes a fixed normal combat. Residents can't enter nodes you can visit more than once, like shops, so the nodes they avoid can hint at where the shops are.
+
+Residents only appear on D4+.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeEmergencyAid} alt="Emergency Aid node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Emergency Aid</span>
+    </div>
+
+Spend ingots to recruit single-use operators. Great for newer players without a strong roster, since you can bring several 6★s into the ending. Average otherwise.
+
+  </div>
+</div>
+
+## Key Mechanist Progression
+
+Most of Mechanist's training missions happen naturally as you play. These are the ones you have to go out of your way for:
+
+<div class="is-tracker">
+
+| Mission | Min. difficulty | Notes |
+| ------- | :-------------: | ----- |
+| Sell 10 Parts in any shop (total) | Any | Easy to forget when speedrunning. Sell your Parts! |
+| Clear 3 Emergency Aid nodes | Any | Good for weaker rosters anyway. |
+| Explore 1 node occupied by Residents, then 5 | D4+ | The normal combat on a node Residents occupied. Poor rewards, but chase them for the missions. |
+| Explore 1 Resident Headquarter | D4+ | The Emergency combat itself, not the occupied-node fights. |
+| Explore 1 Face-off | D3+ | |
+| Explore 1 Wander into Wonderland | D4+ | Unlock it in the progression tree first (Path 2). |
+| Clear an Emergency combat with Mechanist recruited | D4+ | |
+
+</div>
+
+You also need to **clear any ending with each theme squad**, at or above its difficulty. All four can be done on D7.
+
+<div class="is-tracker">
+
+| Squad | Min. difficulty |
+| ----- | :-------------: |
+| Multilateral Trade | D4 |
+| Civilization | D5 |
+| Pioneer | D6 |
+| Geological Survey | D7 |
+
+</div>
+
+## Draft
+
+You have a lot of freedom in who you draft, so treat this list as a starting point rather than the only answer. These picks work for any ending; ending-specific drafts are in each ending's section.
+
+<figure class="is-figure">
+![General draft list by class: Vanguard, Guard, Defender, Sniper, Caster, Medic, Supporter and Specialist.](../../../assets/is7-black-flow/draft-general.webp)
+</figure>
+
+Don't have anyone on this list? A borrowed Wang or Wiš'adel is enough to finish the Mechanist missions you need.
+
+## General Strategy
+
+<Steps>
+
+1. **Early game: Obscure Trader first.**
+   Find the Obscure Trader and fill your inventory. Prioritize artifacts that give you more ways to move, but keep some Natives so they can grow in value. Don't spend too many ingots at the F1 Rogue Trader, so you can afford the Obscure Trader.
+
+2. **Mid game: hunt high-value nodes.**
+   After that, you can path however you like. Good targets: Resident Headquarters, Face-off (take the middle fight), Obscure Trader, Wander into Wonderland, Encounter (F3+) and Emergency combats. Your Natives build value along the way. Newer players should also visit Emergency Aid nodes more often to pick up stronger operators for the ending; everyone else should still clear a few for the Mechanist mission.
+
+3. **Late game: cash in.**
+   Around the later floors, sell your Natives and spend the ingots on vouchers and relics at a Rogue Trader. Visit the Rogue Trader on F4 or later.
+
+</Steps>
+
+<Aside type="tip" title="Speedrun option">
+With a strong account, you can take extra non-standard combats to build your squad, or skip combat entirely and rush to F5. Ending 1 doesn't need many relics: Wiš'adel or Wang does half the work, and you only need something decent from temporary recruits.
+</Aside>
+
+---
+
+## Milestone 1: Difficulty X
+
+<Aside type="tip" title="Goal">
+TODO — Clear D? → unlocks TODO.
+</Aside>
+
+TODO — Why this milestone is hard, and what to expect.
+
+### Recommended Start
+
+<Tabs>
+  <TabItem label="TODO — Option A">
+    **Squad:** TODO
+
+    | Operator | Role | Skill |
+    | -------- | ---- | :---: |
+    | TODO | TODO | S? |
+    | TODO | TODO | S? |
+    | TODO | TODO | S? |
+
+    <div class="is-figure-placeholder">TODO — starting lineup screenshot</div>
+  </TabItem>
+  <TabItem label="TODO — Option B (low roster)">
+    **Squad:** TODO
+
+    TODO
+  </TabItem>
+</Tabs>
+
+### Run Plan
+
+<Steps>
+
+1. **F1:** TODO
+
+2. **F2–F3:** TODO
+
+3. **F4–F5:** TODO
+
+4. **Ending:** TODO
+
+</Steps>
+
+### Ending 1 Strategy
+
+<figure class="is-figure">
+![Ending 1 map layout.](../../../assets/is7-black-flow/ending1-map.png)
+<figcaption>Ending 1 map. TODO — annotate with numbered markers.</figcaption>
+</figure>
+
+<div class="is-legend">
+  <span class="is-legend-item"><span class="is-dot is-dot-deploy"></span>Deploy here</span>
+  <span class="is-legend-item"><span class="is-dot is-dot-danger"></span>Danger tile</span>
+  <span class="is-legend-item"><span class="is-dot is-dot-path"></span>Enemy path</span>
+  <span class="is-legend-item"><span class="is-dot is-dot-boss"></span>Boss</span>
+</div>
+
+<Steps>
+
+1. **Opening:** TODO
+
+2. **Phase 1:** TODO
+
+3. **Phase 2:** TODO
+
+</Steps>
+
+<Aside type="caution" title="Common mistake">
+TODO
+</Aside>
+
+<details>
+<summary>Alternative strategies</summary>
+
+TODO
+
+</details>
+
+---
+
+## Milestone 2: Difficulty X
+
+<Aside type="tip" title="Goal">
+TODO — Clear D? missions → unlocks Proficiencies (Expert Backup / Expert Recruit / Expert Fighter).
+</Aside>
+
+<div class="is-tracker">
+
+| Proficiency | Effect (short) | How to unlock |
+| ----------- | -------------- | ------------- |
+| Expert Backup I / II | TODO | TODO |
+| Expert Recruit I / II | TODO | TODO |
+| Expert Fighter I / II | TODO | TODO |
+
+</div>
+
+### TODO — Squad Strategy
+
+TODO
+
+### Ending 2 Explained
+
+TODO — how to trigger, what changes once you're on the route.
+
+<figure class="is-figure">
+![Ending 2 map layout.](../../../assets/is7-black-flow/ending2-map.png)
+<figcaption>Ending 2 map. TODO — annotate with numbered markers.</figcaption>
+</figure>
+
+<Steps>
+
+1. TODO
+
+2. TODO
+
+3. TODO
+
+</Steps>
+
+---
+
+## Milestone 3: Difficulty X
+
+<Aside type="tip" title="Goal">
+TODO — Theme squad clears → Mastery 3s; high-difficulty ending → module.
+</Aside>
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <span class="is-card-title">S1M3: TODO Squad</span>
+
+**Objective:** TODO
+
+**Start:** TODO
+
+**Key idea:** TODO
+
+  </div>
+  <div class="is-card">
+    <span class="is-card-title">S2M3: TODO Squad</span>
+
+**Objective:** TODO
+
+**Start:** TODO
+
+**Key idea:** TODO
+
+  </div>
+  <div class="is-card">
+    <span class="is-card-title">S3M3: TODO Squad</span>
+
+**Objective:** TODO
+
+**Start:** TODO
+
+**Key idea:** TODO
+
+  </div>
+</div>
+
+### Ending 3 Checklist
+
+- [ ] TODO
+- [ ] TODO
+- [ ] TODO
+
+### Ending 3 Boss
+
+<figure class="is-figure">
+![Ending 3 map layout.](../../../assets/is7-black-flow/ending3-map.png)
+<figcaption>Ending 3 map. TODO — annotate with numbered markers.</figcaption>
+</figure>
+
+TODO
+
+---
+
+## Expansion I
+
+<Aside type="note" title="What changed">
+TODO — bullet the expansion's changes here so returning readers can skim.
+</Aside>
+
+TODO
+
+---
+
+## Conclusion
+
+TODO
+
+If you haven't already, join the [IS Central Discord](https://discord.gg/fqRBzQWVfK) for more info and to chat with passionate individuals about your favorite IS theme!
