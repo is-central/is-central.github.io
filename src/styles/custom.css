@@ -1419,6 +1419,8 @@ table td {
     padding: 1rem 1.25rem;
     background: var(--sl-color-gray-7, var(--sl-color-black));
 }
+.is-card-grid > .is-card { margin-top: 0; }
+.is-node-head > * { margin-top: 0; }
 .is-card > * { margin-top: 0; }
 .is-card > * + * { margin-top: 0.75rem; }
 .is-card-title {

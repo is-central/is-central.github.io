@@ -76,9 +76,9 @@ Last updated: 2026-12-21
 | 秘境行商 | Secret trader node (guide: "Obscure Trader", described as Mechanist's shop; probable match) | ours / Cube | site: `is7-progression.mdx` |
 | 狭路相逢 | Faceoff (draft: "Face-off") | IS6? | site: `is7-progression.mdx` |
 | 误入奇境 | Wander into Wonderland | IS6? | site: `is7-progression.mdx` |
-| 被"居民"的恶意占据的节点 | Node occupied by the Residents' malice (draft: "nodes occupied by the residents") | ours / Cube | site: `is7-progression.mdx` |
-| "居民"据点 | Resident stronghold node (draft: "Resident Headquarter", probably this node) | ours / Cube | site: `is7-progression.mdx` |
-| 居民 | Residents | ours | site: `is7-progression.mdx` |
+| 被"居民"的恶意占据的节点 | Roaming 'Resident' (regular combat node) | Cube | site: `is7-progression.mdx` |
+| "居民"据点 | 'Resident' Stronghold | Cube | site: `is7-progression.mdx` |
+| 居民 | 'Resident' / 'Residents' (with quotes) | Cube | site: `is7-progression.mdx` |
 
 ## Squads (分队)
 
@@ -109,3 +109,4 @@ haven't matched the Chinese name yet.
 | ? | Practopia (Civilization squad's focus; draft said "Practopias") | Cube | site: `is7-progression.mdx` |
 | ? | Support Squad | Cube | site: `is7-progression.mdx` |
 | ? | Encounter (node) | standard IS term? | site: `is7-progression.mdx` |
+| ? | Prophecy (F5 node, leads to Ending 2) | Cube | site: `is7-progression.mdx` |

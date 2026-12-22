@@ -11,6 +11,10 @@ import nodeMechanistShop from '../../../assets/is7-black-flow/node-mechanist-sho
 import nodeBirdview from '../../../assets/is7-black-flow/node-birdview-point.webp';
 import nodeResidentHq from '../../../assets/is7-black-flow/node-resident-hq.webp';
 import nodeEmergencyAid from '../../../assets/is7-black-flow/node-emergency-aid.webp';
+import enemyRat from '../../../assets/is7-black-flow/enemy-rat.webp';
+import enemyElephant from '../../../assets/is7-black-flow/enemy-elephant.webp';
+import ending1Boss from '../../../assets/is7-black-flow/ending1-boss.webp';
+import ending1Phantom from '../../../assets/is7-black-flow/ending1-phantom.webp';
 
 {/*
   ============================================================
@@ -212,15 +216,15 @@ Doesn't cost a step to enter, and reveals the nodes around it.
   </div>
   <div class="is-card is-node">
     <div class="is-node-head">
-      <Image src={nodeResidentHq} alt="Resident Headquarter node icon." width={64} densities={[1, 2]} />
-      <span class="is-card-title">Resident Headquarter</span>
+      <Image src={nodeResidentHq} alt="'Resident' Stronghold node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">'Resident' Stronghold</span>
     </div>
 
 An Emergency combat with a fixed stage: F1–2 share one map and F3–6 share another. It pays better than a normal Emergency combat on average, because the stage has a chest you can open for 50 DP for a random item.
 
-While the Headquarter is on the map, **Residents** roam the floor. Each step you take, they move, and the node they occupy becomes a fixed normal combat. Residents can't enter nodes you can visit more than once, like shops, so the nodes they avoid can hint at where the shops are.
+While the Stronghold is on the map, 'Residents' roam the floor. Each step you take, they move, and the node they occupy becomes a fixed regular combat, **Roaming 'Resident'**. They can't enter nodes you can visit more than once, like shops, so the nodes they avoid can hint at where the shops are.
 
-Residents only appear on D4+.
+'Residents' only appear on D4+.
 
   </div>
   <div class="is-card is-node">
@@ -244,8 +248,8 @@ Most of Mechanist's training missions happen naturally as you play. These are th
 | ------- | :-------------: | ----- |
 | Sell 10 Parts in any shop (total) | Any | Easy to forget when speedrunning. Sell your Parts! |
 | Clear 3 Emergency Aid nodes | Any | Good for weaker rosters anyway. |
-| Explore 1 node occupied by Residents, then 5 | D4+ | The normal combat on a node Residents occupied. Poor rewards, but chase them for the missions. |
-| Explore 1 Resident Headquarter | D4+ | The Emergency combat itself, not the occupied-node fights. |
+| Explore 1 Roaming 'Resident' node, then 5 | D4+ | The regular combat on a node a 'Resident' has occupied. Poor rewards, but chase them for the missions. |
+| Explore 1 'Resident' Stronghold | D4+ | The Emergency combat itself, not the Roaming 'Resident' fights. |
 | Explore 1 Face-off | D3+ | |
 | Explore 1 Wander into Wonderland | D4+ | Unlock it in the progression tree first (Path 2). |
 | Clear an Emergency combat with Mechanist recruited | D4+ | |
@@ -283,7 +287,7 @@ Don't have anyone on this list? A borrowed Wang or Wiš'adel is enough to finish
    Find the Obscure Trader and fill your inventory. Prioritize artifacts that give you more ways to move, but keep some Natives so they can grow in value. Don't spend too many ingots at the F1 Rogue Trader, so you can afford the Obscure Trader.
 
 2. **Mid game: hunt high-value nodes.**
-   After that, you can path however you like. Good targets: Resident Headquarters, Face-off (take the middle fight), Obscure Trader, Wander into Wonderland, Encounter (F3+) and Emergency combats. Your Natives build value along the way. Newer players should also visit Emergency Aid nodes more often to pick up stronger operators for the ending; everyone else should still clear a few for the Mechanist mission.
+   After that, you can path however you like. Good targets: 'Resident' Strongholds, Face-off (take the middle fight), Obscure Trader, Wander into Wonderland, Encounter (F3+) and Emergency combats. Your Natives build value along the way. Newer players should also visit Emergency Aid nodes more often to pick up stronger operators for the ending; everyone else should still clear a few for the Mechanist mission.
 
 3. **Late game: cash in.**
    Around the later floors, sell your Natives and spend the ingots on vouchers and relics at a Rogue Trader. Visit the Rogue Trader on F4 or later.
@@ -343,29 +347,80 @@ TODO — Why this milestone is hard, and what to expect.
 
 <figure class="is-figure">
 ![Ending 1 map layout.](../../../assets/is7-black-flow/ending1-map.png)
-<figcaption>Ending 1 map. TODO — annotate with numbered markers.</figcaption>
+<figcaption>Ending 1 map.</figcaption>
 </figure>
 
-<div class="is-legend">
-  <span class="is-legend-item"><span class="is-dot is-dot-deploy"></span>Deploy here</span>
-  <span class="is-legend-item"><span class="is-dot is-dot-danger"></span>Danger tile</span>
-  <span class="is-legend-item"><span class="is-dot is-dot-path"></span>Enemy path</span>
-  <span class="is-legend-item"><span class="is-dot is-dot-boss"></span>Boss</span>
+This is essentially a two-lane map, split by a column of holes. Every enemy that comes out of the upper left eventually walks into a portal and comes out on the right side, so the right side is where you want your main defense.
+
+#### Where to Deploy
+
+<figure class="is-figure">
+![Ending 1 grid with Wiš'adel on D11 facing left. The portal entrance is on H1, its exit is on F12, and the holes are on D6 to G6.](../../../assets/is7-black-flow/ending1-placement.webp)
+</figure>
+
+- **Wiš'adel or Wang:** D11, facing left. Wiš'adel can also go one tile to the left, on D10.
+- **Any ranged operator:** F7, facing left. This is your rat trap (see below).
+- **A Defender with a healer in range:** on the right side, to hold the lane.
+
+#### Enemies to Know
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={enemyRat} alt="Rat enemy icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Rats</span>
+    </div>
+
+Most of the enemies on the left side. They try to teleport to your operator on F7 and fall into the holes instead, so that one operator deals with most of them.
+
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={enemyElephant} alt="Elephant enemy icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Elephants</span>
+    </div>
+
+Extremely tanky, but they take more damage the more times they've been hit. Only a block count of 4 or higher can stop them, so they walk straight past standard Defenders.
+
+**Easiest answer:** leak all 3. Keep a healer in range so your Defender survives being trampled.
+
+  </div>
 </div>
 
-<Steps>
+#### Boss Fight
 
-1. **Opening:** TODO
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending1Boss} alt="Ending 1 boss icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Phase 1: Boss</span>
+    </div>
 
-2. **Phase 1:** TODO
+Spawns in the upper left and keeps teleporting closer to your blue box. It's fairly squishy in this phase, so save your operator skills and burst it down.
 
-3. **Phase 2:** TODO
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending1Phantom} alt="Ending 1 phantom icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Phase 2: Phantoms</span>
+    </div>
 
-</Steps>
+The boss summons 3 phantoms, each in a different corner of the map. When you kill one, another teleports into its spot.
 
-<Aside type="caution" title="Common mistake">
-TODO
+**Your goal:** camp one corner and keep killing whatever appears there, so the phantoms come to you.
+
+  </div>
+</div>
+
+<Aside type="caution" title="Give every phantom a target">
+Each phantom needs a unit it can attack, including the ones you aren't camping. Otherwise, they stun all of your operators and allied units for 5 seconds.
 </Aside>
+
+#### Final Wave: Elite Dogs
+
+Towards the end of the stage, 12 elite dogs spawn on the left. This is probably the hardest part of the fight: each one is relatively tanky, and they attach to your units to lower their hit chance.
+
+Consider sending some operators to the top side to clear them from a distance before they reach your main defense.
 
 <details>
 <summary>Alternative strategies</summary>
@@ -398,7 +453,29 @@ TODO
 
 ### Ending 2 Explained
 
-TODO — how to trigger, what changes once you're on the route.
+#### How to Access Ending 2
+
+There are two Ending 2 relics, and you only need **one** of them to unlock the ending:
+
+<div class="is-tracker">
+
+| Relic from | How to get it |
+| ---------- | ------------- |
+| **Rogue Trader** (Cannot's shop) | Check the shops on early floors. They have a high chance of selling it for just 1 ingot. |
+| **Marked Encounter** | Look for an Encounter node with a special mark. It's always the same event, and it lets you take the relic. |
+
+</div>
+
+<Aside type="caution" title="The relics make your run harder">
+One relic raises your units' DP cost by 3 and the other by 2, for +5 DP with both. You'll feel it most on stages with early pressure.
+</Aside>
+
+Once you have at least one relic, three **Prophecy** nodes spawn on F5. Only one of them leads to the Ending 2 fight:
+
+- **With both relics:** you're always shown the correct node.
+- **With one relic:** you have to guess. If you pick a wrong one, you can pay 50 ingots there to reveal the correct node.
+
+#### Ending 2 Fight
 
 <figure class="is-figure">
 ![Ending 2 map layout.](../../../assets/is7-black-flow/ending2-map.png)
