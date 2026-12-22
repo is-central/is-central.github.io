@@ -1,4 +1,152 @@
 {
-  "updated": "2026-11-20T01:34:10Z",
-  "entries": []
+  "updated": "2026-12-22T04:24:18Z",
+  "entries": [
+    {
+      "team": "Bingo Bongo Basslinelovers",
+      "players": [
+        {
+          "name": "NightEdge",
+          "squad": "is6-proxy-squad",
+          "dollars": 4304,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/ESPoc2KstAw"
+            }
+          ]
+        },
+        {
+          "name": "ArkNP23",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 7004,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/8cFhLJrIogA"
+            }
+          ]
+        },
+        {
+          "name": "Azen",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 8660.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/JC_KfbpqNN4"
+            }
+          ]
+        }
+      ],
+      "yanGained": 3075,
+      "yanSpent": 1700,
+      "teamDollars": 20568.33,
+      "points": 11070
+    },
+    {
+      "team": "Swimsuit Haters",
+      "players": [
+        {
+          "name": "polymer",
+          "squad": "is6-tactical-destruction-squad",
+          "dollars": 8637.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/pCqWTxhA5-M"
+            }
+          ]
+        },
+        {
+          "name": "kev",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 6135.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/NSe2Ewn_jOA"
+            }
+          ]
+        },
+        {
+          "name": "Bait",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 3983.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/_Gp91GZlWcg"
+            }
+          ]
+        }
+      ],
+      "yanGained": 2015,
+      "yanSpent": 1600,
+      "teamDollars": 19855.99,
+      "points": 9660
+    },
+    {
+      "team": "Gloriana",
+      "players": [
+        {
+          "name": "Darderion",
+          "squad": "is6-tactical-fortification-squad",
+          "dollars": 6637.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/u7hFBHnrOMY"
+            }
+          ]
+        },
+        {
+          "name": "Aizeroth",
+          "squad": "is6-high-ground-breaching-operators",
+          "dollars": 4883.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/kFY8JrAFcsY"
+            }
+          ]
+        },
+        {
+          "name": "lukas",
+          "squad": "is6-tianshi-bureau-squad",
+          "dollars": 7314.33,
+          "videos": [
+            {
+              "label": "VOD",
+              "href": "https://youtu.be/oWv8zikn2cQ"
+            }
+          ]
+        }
+      ],
+      "yanGained": 1820,
+      "yanSpent": 1400,
+      "teamDollars": 19934.99,
+      "points": 8910
+    },
+    {
+      "team": "love is all",
+      "players": [
+        {
+          "name": "沧吟星海",
+          "dollars": 1000
+        },
+        {
+          "name": "奈奈",
+          "dollars": 1000
+        },
+        {
+          "name": "杨颜",
+          "dollars": 500
+        }
+      ],
+      "yanGained": 0,
+      "yanSpent": 0,
+      "teamDollars": 2500,
+      "points": 0
+    }
+  ]
 }

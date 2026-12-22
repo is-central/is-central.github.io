@@ -1,0 +1,367 @@
+---
+title: All I Ask of You is Narantuya
+description: A guide to IS2 ending 2, Big Sad Lock.
+---
+<div class="back-button-container">
+  <a href="/is2-phantom/overview/" class="back-button">
+    <span class="back-arrow">←</span>
+    <span class="back-text">Back to IS2 Overview</span>
+  </a>
+</div>
+
+## Foreword
+Big Sad Lock (BSL) is a notorious boss in the history of IS. At the time of release, it served as a brutal DPS and healcheck which stonewalled many players. Thanks to the release of new operators, D15 BSL can be completed even with the most challenging combination of cursed relics. This guide was adapted from the relicless strategy group FUK (Fate’s Unfavoured Knights) notes and as such will be more specialized than a typical guide. As such, a section will be dedicated to alternate operators that can substitute for the 6 operator solution presented.
+
+## Boss Overview
+This section is from the tomimi page for this stage which I’d encourage anyone to check out for their enemy simulations and breakdown.
+
+## Big Sad Lock
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+| Traits |
+|:----|
+| Immune to Stun, Silence, Sleep, Freeze, Levitate, Frighten, Fear, Attract |
+| Normal attack targets 2 units |
+| Recovers 0.25% Max Hp/s (Can be disabled by a relic) |
+</div>
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+  <table>
+    <thead>
+      <tr>
+        <th style={{ textAlign: "center" }}>Skills</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style={{ textAlign: "center" }}>Shield</td>
+        <td>
+          <p>Shield ($\text{CD}_{\text{init}}$ 60s | $\text{CD}_{\text{n}}$ 45s)</p>
+          <ul>
+            <li>Shield absorbs up to 15% of Max Hp of ALL damage types</li>
+            <li>Shield Active: does not normal attack &amp; all enemies have Movement speed +100%</li>
+            <li>Summons 1 additional enemy wave every 20s (including 0s)</li>
+            <li>During shield active cooldown proceeds</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td style={{ textAlign: "center" }}>Counter</td>
+        <td>
+          Every 20 hits received, unleashes a 100% ATK arts damage counter to all units
+        </td>
+      </tr>
+      <tr>
+        <td style={{ textAlign: "center" }}>Self-Destruct</td>
+        <td>
+          Self-destructs after 8 minutes, taking away 30 lifepoints and deals 200% of ATK as arts damage to all friendly units
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+He has a lot of mechanics but the summary is this: He’s a massive DPS check who self heals and puts up constant barriers, and if you fail to kill him in time he explodes and probably kills you. To punish you for hitting him though, he will counter every 20 hitcount for fairly high damage. This makes the gameplan simple and very brute force: Hit him really hard, and debuff/outheal his damage.
+
+Note: Blank Suicide Note which disables his self regeneration is obtained from an encounter chain starting with acquiring the doll to trigger the Ending 2 Encounter. The guide doesn’t assume you’ll obtain it, but if you do it’s extremely strong.
+
+This is the coordinate system we’ll be referring to throughout the guide.
+
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Coordinate system](/guides/is2-phantom/big-sad-lock-guide/coordinates.png)
+</div>
+
+## Operators 
+
+Chen the Dawnstreak skill 3 / Swire the Elegant Wit skill 3 / Mont3r skill 2 / Wang skill 2 / Narantuya skill 3 / Mousse skill 1
+
+Example clear here: https://youtu.be/U86wC9i82vg
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Operators](/guides/is2-phantom/big-sad-lock-guide/operators.png)
+</div>
+
+### The Debuffers
+
+We want 2 debuffers for BSL or we will find it challenging to survive his counters. You can get away with 1 if you invest in better healing or get lucky with relics. In general for debuffers, we value a combination of uptime and how much they reduce.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Mousse](/guides/is2-phantom/big-sad-lock-guide/mousse.png)
+</div>
+
+Mousse gives a 100% uptime 40% attack debuff. As a bonus, she’s a 4* which makes her cheap to recruit. She does one thing and does it well.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Narantuya](/guides/is2-phantom/big-sad-lock-guide/narantuya.png)
+</div>
+
+Narantuya steals 300 attack and 240 defence from the base stats of the boss. This means that Narantuya’s steal gets applied before the cursed relics modify the stats of BSL. Since BSL’s base stats are quite low (920 attack, 700 defence), she takes a large chunk off both its attack and defence stats. Skill 3 is taken because despite its worse cycle, it is able to one cycle a Mudrock Zealot that spawns from the top right corner.
+
+### Alternate Debuffers
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Shamare](/guides/is2-phantom/big-sad-lock-guide/shamare.png)
+</div>
+
+Shamare has the highest attack debuff, one of the highest defence buffs, 10% enfeeble and a strong fragile. This makes her one of the better candidates for BSL. The main issue is that she only has 50% uptime so you will struggle with survivability.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Reed](/guides/is2-phantom/big-sad-lock-guide/reed.png)
+</div>
+
+Reed Alter has a 100% uptime 22% attack debuff and also serves as a medic and decent damage. The problem is that her hitcount on Skill 2 and 3 is extremely high which makes BSL rapidly unleash counters. She outheals it, but Wang might not live.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Waai Fu](/guides/is2-phantom/big-sad-lock-guide/waaifu.png)
+</div>
+
+You gotta do what you gotta do. 40% attack debuff for 10 seconds on a 16 second redeployment time.
+
+### The Healer
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Mon3tr](/guides/is2-phantom/big-sad-lock-guide/mon3tr.png)
+</div>
+
+Mon3tr provides a strong damage buff, has some of the best healing and opens the stage well since she can deploy the reconstruct to bait the first attack.
+
+### Alternate Healers
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Nightingale](/guides/is2-phantom/big-sad-lock-guide/nightingale.png)
+</div>
+
+Nightingale fulfills largely the same function as Mon3tr but with an inferior range and no buffing.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Shu](/guides/is2-phantom/big-sad-lock-guide/shu.png)
+</div>
+
+Excellent secondary healer. Sanctuary and can be one of the tanks for BSL’s auto attacks. Buff on skill 3 is substantial.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Haruka](/guides/is2-phantom/big-sad-lock-guide/haruka.png)
+</div>
+
+Haruka should only be used when paired with another healer so that you can open properly. 
+
+### The Laneholder
+
+Killing BSL is the main focus of the stage, but there’s no point in killing the boss if you can’t hold off the waves of enemies. In general, the enemy quality in BSL is quite low. However, they are constantly spammed which puts quite a bit of pressure on the laneholders.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Wang](/guides/is2-phantom/big-sad-lock-guide/wang.png)
+</div>
+
+Wang is by far the best option. You can put him with the rest of your operators on the right side so that he stays safe and healthy. He is able to hold both lanes with skill 2 at once, though with extremely bad enemy rng you may leak.
+
+Alternate Laneholders:
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Hoshi2](/guides/is2-phantom/big-sad-lock-guide/hoshi2.png)
+</div>
+
+Hoshiguma the Breacher on skill 2 is able to lanehold on the left side for an extremely long time. Note that she’s not immortal though, and struggles with the Theater Golems. Also note that you should place her so that she does not hit the boss with her shield on skill 2 since she does not regen hp if she hits BSL while the barrier is up.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Mizuki](/guides/is2-phantom/big-sad-lock-guide/mizuki.png)
+</div>
+
+Mizuki is able to pull Jetman and many of the enemies into the hole. He cannot handle the Theater Golem and suffers from survivability issues since he’s dependent on dodging counters. An unlucky enough series of coin flips can kill him.
+
+### Boss DPS
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Swire2](/guides/is2-phantom/big-sad-lock-guide/swire2.png)
+</div>
+
+Swire the Elegant Wit with 60 ingots has unmatched DPS against the boss. Her only downside is her DP drain, which must be played around. BSL is not a boss where you redeploy operators often, so it’s not a large issue in practice. Note that learning how to deactivate Swire’s skill 3 efficiently will significantly increase her damage, see the notes later on in the guide for usage tips.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Chen3](/guides/is2-phantom/big-sad-lock-guide/chen3.png)
+</div>
+
+Chen the Dawnstreak serves a dual purpose as boss damage and laneholder. Her dragon and skill 3 damage allows us to make a large amount of progress early on and break the bosses barrier efficiently. Her skill 3 also lets her kill mobs and elites on the right side, reducing the pressure on Wang in terms of mine usage. The dragon will also kill mobs on the left side.
+
+### Alternate DPS
+<div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", margin: 0, padding: 0, lineHeight: 0}}>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/saki.png" alt="Saki" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/archetto.png" alt="Archetto" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+</div>
+
+The Archetto Sakiko combo was heavily advertised in the past. However, it has never been the optimal solution for BSL. The main issue is that Sakiko is both worse damage than Swire Alter and far more hitcount. This demands greater survivability from your team as well as more RNG since holding the left side becomes challenging due to the constant counters. The combo can work if you invest in extra operators for survivability, however assembling the full team to do BSL consistently would be difficult.
+
+## General Notes and Thoughts
+
+This is a general guideline on what needs to be tracked and done. All calculations are done assuming no relics and Victoria’s Crown (Reforged) + Victoria’s Crown. 
+
+### Manuscript Acquired and their Differences
+1 Manuscript acquired (Gaul / Ursus / Victoria):
+* Wang’s mines will one-shot Nameless Knights
+* Ch'en’s dragon will one-shot Nameless Knights
+* Good flexibility with mine usage, as fewer mines are needed per enemy
+* Author's Note: Very Easy
+
+2 Manuscripts acquired (Gaul / Ursus / Victoria):
+* Wang’s mines will one-shot Nameless Knights
+* Ch'en’s dragon will not one-shot Nameless Knights
+* Less mine flexibility, overusing mines will risk letting enemies leak
+* Author's Note: While certain spawn combinations may make leaks difficult to avoid, proper mine placement and practice will minimize these chances of happening
+
+1 Manuscript acquired (Leithania):
+* Wang’s mines will only one-shot Nameless Knights if there are three in a row.
+* Harder than having two manuscripts, as more mines are required per enemy. 
+* Mon3tr may struggle to keep up with healing if skills are used carelessly.
+* Author's Note: Avoid this route if possible, as mine deficits later in the stage demand better spawn RNG. However, this is not impossible so you should still try to get the clear.
+
+2 Manuscript acquired (Leithania):
+* Impossible, will need another operator (presumably Shu)
+
+With 3+ Manuscript acquired (Gaul / Ursus / Victoria):
+* Impossible, will need another operator (presumably Shu)
+
+### Opening Notes
+* 43 DP - You will be able to deploy Wang > Mont3r > Spine > Narantuya in that order, BSL will attack the spine and give you enough time to charge Mont3r’s skill. Use it instantly otherwise it will kill the whole team. (See the video for direction of deployment)
+* Wait for enough dp and you can deploy Chen next. But do not use her skill as this will just kill everyone with BSL’s aoe skill. You can use the skill as soon as you deploy Mousse. This makes sure that no more Zealots spawns until the next shield at 105s of the map. 
+* Swire should be deployed with upwards of 8-10 dp otherwise you might accidentally retreat her. 
+
+### Other General Thoughts
+* Chen and Swire will be sufficient as your damage source for BSL, you do not need to activate Narantuya skill nor need to hit it with Wang’s mine. Leave these two to handle the spawned mobs instead. 
+* Narantuya will only handle the Knights that spawns at top right when her skill is up, otherwise you will need to allocate mines for them. 
+* Chen can help with the left side of the map granted the skill activation can sync with the random spawns. She also kills/heavily damages the enemies spawning from the red box directly below her.
+
+## Wang and Enemy Spawns
+I want to reiterate that due to the random enemy spawns of this map, mine placements will not be extensively talked about. Wang mine placements in this clear will be reactive. So for a good part of the clear the placement of the mines will be at your own discretion. But some enemy spawns will require attention and I will be listing them out here. 
+
+### Efficient Wang mine placements
+#### Standard Case
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Std case](/guides/is2-phantom/big-sad-lock-guide/std-case.png)
+</div>
+Above all else, you always want to be hitting at least 2 enemies with a single mine placement. This is not always achievable but it is the main goal. By placing mines on the bottom, you can hit the enemies headed for both directions out of the middle red boxes. Note that if a Theater Golem spawns and heads towards the right, you must kill it before it reaches 9,5 or else Mon3tr will die. Never phase a Grotesque before it reaches 9,4, the flying phase will kill Mon3tr. Greytail Leader’s are annoying, simply mine them early and then try to finish them off at the blue box when their damage reduction is gone. Mudrock Zealots are a major problem, they require 2 mine procs to break their shield and 4 to kill them when they have damage reduction. Try to wait out their damage reduction since it is extremely mine inefficient to kill them early. The trash mob (Nameless Elite Knight) can often be killed in groups of 2 or 3 with a well placed mine at 2,7 or 2,1. Avoid letting Chen3 duel Greytail’s and Mudrock Zealots when they still have damage reduction since the increased attack can kill her.
+
+#### Leithania Script Case
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Leith case](/guides/is2-phantom/big-sad-lock-guide/leith-case.png)
+</div>
+First mine goes in this tile, allowing for repeated spam in 3,1 and efficient mob kills.You need 3 mines in a row to one shot mobs with Leithania Script. 
+
+## Stage playthrough
+### Shield Spawns
+The clear is around 6-7 minutes, which means BSL will use its shield a total of 7-8 times. In an optimal run, BSL spawns 8–10 additional waves every 45 seconds as shields are broken as quickly as possible.
+
+While BSL's shield skill is active, 1 wave spawns immediately, followed by another wave every 20 seconds (containing Mudrock Zealots or Nameless Knights).
+
+The knights are usually taken care of by 1-2 mines from Wang. But there is also a 50% chance that it spawns Mudrock Zealot Leaders, which demands more mines from Wang.
+<div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", margin: 0, padding: 0, lineHeight: 0}}>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/notmudrock.png" alt="Not Mudrock" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/mudrock.png" alt="mudrock" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+</div>
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 1](/guides/is2-phantom/big-sad-lock-guide/spawn1.png)
+</div>
+
+If the Zealot spawns like this, you will need to use mines at tiles G12 or F12 if Narantuya skill isn’t available. Try to stall out the damage reduction since it consumes quite a few mines.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 2](/guides/is2-phantom/big-sad-lock-guide/spawn2.png)
+</div>
+
+If Mon3tr’s skill is down, prevent the Zealot from reaching Ch'en while its Attack Buff is active, or it will kill her. Use mines to stall until the buff expires.
+
+The other zealot spawns can be dispatched at the left side of the map as usual, these two are the only spawns that can cause problems. If you are lucky it is very possible to have the spawn be majority knights. 
+
+### First 90s~ of the map
+Consists of 4 Knights spawning every 24 seconds; BSL uses its skill once during this window.
+<div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", margin: 0, padding: 0, lineHeight: 0}}>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/notmudrock.png" alt="Not Mudrock" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/jetpack.png" alt="Jetpack" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+</div>
+
+Only use mines on Knights pathing toward the top blue box. Try to chip down the Jetman simultaneously. Early zealot spawns with the shield is pretty unlucky but not unsalvageable, just try to minimize your mine use as you can still recharge more as you go further from the map.
+
+### 90~180s of the map
+Enemy waves spawn every 20 seconds. BSL activates its shield twice during this period.
+<div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", margin: 0, padding: 0, lineHeight: 0}}>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/notmudrock.png" alt="Not Mudrock" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/gangster.png" alt="Gangster" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/bigguy.png" alt="Big guy" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+</div>
+
+It is pretty common to start running out of mines this time due to the increased enemy spawns or with unlucky spawns. But you should still try to save mines by trying to hit the waves together.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 3](/guides/is2-phantom/big-sad-lock-guide/spawn3.png)
+</div>
+
+If the theatre golem spawns like this, it is important to not let it reach M3’s tile otherwise it would kill her. You will have to kill it as it moves from B7  B10 and up from B10  D10, but due to its slow movespeed you should use the extra time to wait for an extra wave and also damage them with the collateral aoe.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 4](/guides/is2-phantom/big-sad-lock-guide/spawn4.png)
+</div>
+
+If the theatre golem spawns like this, it is important to use mines on it while there are other enemies surrounding it. With its long path time, the other waves will spawn alongside it which will lessen the use of mines.
+
+The Theatre Golems only have a 22% chance of spawning, so depending on spawn luck you may get to the next timeframe with more mines.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 5](/guides/is2-phantom/big-sad-lock-guide/spawn5.png)
+</div>
+
+The Greytail Leader enemies are the most common enemy spawn in this timeframe with a 44% chance of appearing. If they spawn in this position, there is a pretty good chance it kills Chen. Use mines to stall or kill them if neither Ch'en nor Mon3tr has their skills active.  
+
+The rest of the spawns should be dispatched on the left side as usual. The theatre golems by far eat up the most mines, the greytail enemies are not a problem by themselves but can be a problem if they start stacking up with the Zealot spawn.
+
+Remember to save mines by hitting as many enemies as possible and let Wang recharge more. 
+
+### 180s and beyond~ of the map
+The amount of enemies will be at their peak, the waves will spawn every 16s. BSL uses its shield a total of 5+ times. 
+<div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", margin: 0, padding: 0, lineHeight: 0}}>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/notmudrock.png" alt="Not Mudrock" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/gangster.png" alt="Gangster" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/bigguy.png" alt="Big guy" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+  <img src="/guides/is2-phantom/big-sad-lock-guide/gargoyle.png" alt="Gargoyle" style={{display: "block", margin: 0, padding: 0, verticalAlign: "top"}}/>
+</div>
+
+Be mindful of your mine count otherwise you might risk leaking. Due to the 16 second space between waves, Wang can allocate 2 mines for each wave, but this is not realistic.
+
+Make sure you can hit multiple enemies, Chen and Narantuya should also help with the pressure granted their skills are active, which means we can save more mines for the more unluckier spawns.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 6](/guides/is2-phantom/big-sad-lock-guide/spawn6.png)
+</div>
+
+If the Greytail Leader enemies spawns like this, you will have to use mines again at the right side like with the zealots. It is also important to slow the left side Greytail so that you can wait out the DR instead of having to burst it while the buff is still active.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 7](/guides/is2-phantom/big-sad-lock-guide/spawn7.png)
+</div>
+
+If there is a Tombkeeper pathing to the bottom blue box, it is important to not let it die before it reaches Chen. If it dies near M3’s position, the flying form will kill her. Avoid killing it but you can still use mines to slow it down or let it get hit with aoe.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Spawn 8](/guides/is2-phantom/big-sad-lock-guide/spawn8.png)
+</div>
+
+If the tombkeeper spawns like this and pathing to the top blue box, due to their low movespeed they are not high priority. This is especially true once you actually use mines on them as you can pretty reliably get more mines before it moves out of the effective damage tiles.
+
+The rest of the spawns follow the same thoughts as the earlier timeframe due to there being barely any additional spawn pattern. 
+
+### Swire and Chen Boss Damage
+On account of Swire, she is expected to deal the majority of damage to BSL. For most of the stage, her skill (S3) should be deactivated manually as soon as she reaches 15 coins. 
+
+However, her first skill activation requires a different approach because she must build her passive ATK stacks first. The first chart models total damage across various Time-To-Kill (TTK) windows assuming 2 Manuscripts acquired. The vertical red dashed line indicates the stack count when Swire reaches 15 coins the first time. 
+
+Since we don't know the TTK in advance, the second chart shows the average of the damage improvement vs baseline strat (15 coins deactivation) across 240-266 timeframe.
+
+The conclusion is to hold Swire’s skill until she reaches 40 stacks (or 30s after she activates her first skill) and then switch to manually deactivating it again when she reaches 15 coins for the subsequent skills.
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Dmg vs stacks](/guides/is2-phantom/big-sad-lock-guide/plot1.png)
+</div>
+
+<div style={{ display: "flex", justifyContent: "center", alignItems: "center"  }}>
+  ![Dmg ratio vs baseline](/guides/is2-phantom/big-sad-lock-guide/plot2.png)
+</div>
+
+On account of Chen, she is expected to clear out the BSL’s shield until the 180s wave window. This is to avoid the spawning of extra waves containing Zealots and contributes quite a lot of total damage to BSL. 
+
+After this window, more enemies spawns which strains Wang’s mine reserves. Which is why aside from solely focusing on the boss, skill activations should be maximized in helping damage the waves near both blue box.
