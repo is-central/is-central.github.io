@@ -178,29 +178,34 @@
 }
 
 /* Define unique hover effects for each banner */
-.card-grid .card:nth-child(5):hover {
+.card-grid .card:nth-child(6):hover {
     transform: scale(1.03); /* Slightly enlarges the banner */
     box-shadow: 0 0 25px rgba(251, 192, 45, 0.9); /* Yellow glow for IS2 Phantom */
 }
 
-.card-grid .card:nth-child(4):hover {
+.card-grid .card:nth-child(5):hover {
     transform: scale(1.03); /* Slightly enlarges the banner */
     box-shadow: 0 0 25px rgba(57, 73, 171, 0.9); /* Blue glow for IS3 Mizuki */
 }
 
-.card-grid .card:nth-child(3):hover {
+.card-grid .card:nth-child(4):hover {
     transform: scale(1.03); /* Slightly enlarges the banner */
     box-shadow: 0 0 25px rgba(100, 181, 246, 0.9); /* Light blue glow for IS4 Expeditioners */
 }
 
-.card-grid .card:nth-child(2):hover {
+.card-grid .card:nth-child(3):hover {
     transform: scale(1.03); /* Slightly enlarges the banner */
     box-shadow: 0 0 25px rgba(183, 28, 28, 0.9); /* Red glow for IS5 Sarkaz */
 }
 
-.card-grid .card:nth-child(1):hover {
+.card-grid .card:nth-child(2):hover {
     transform: scale(1.03); /* Slightly enlarges the banner */
     box-shadow: 0 0 25px rgba(236, 64, 122, 0.9); /* Pink glow for IS6 Sui */
+}
+
+.card-grid .card:nth-child(1):hover {
+    transform: scale(1.03); /* Slightly enlarges the banner */
+    box-shadow: 0 0 25px rgba(7, 85, 59, 0.9); /* Pink glow for IS6 Sui */
 }
 
 /* --- Mobile-Friendly Banner Grid (Unchanged) --- */
@@ -1261,4 +1266,181 @@ table td {
     .back-arrow {
         font-size: 0.9rem;
     }
+}
+
+/* ============================================================
+   IS7 progression guide (reusable for future guides)
+   ============================================================ */
+
+/* Roadmap: horizontal steps, wraps to vertical on narrow screens */
+.is-roadmap {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0 !important;
+    margin: 1rem 0 !important;
+    counter-reset: roadmap;
+}
+.is-roadmap li {
+    flex: 1 1 0;
+    margin: 0 !important;
+    position: relative;
+    counter-increment: roadmap;
+}
+.is-roadmap li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.35rem;
+    right: -0.5rem;
+    width: 0.5rem;
+    height: 2px;
+    background: var(--sl-color-accent);
+}
+.is-roadmap a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-top: 4px solid var(--sl-color-accent);
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-6);
+    text-decoration: none;
+    color: var(--sl-color-white);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.is-roadmap a:hover {
+    transform: translateY(-2px);
+    border-color: var(--sl-color-accent);
+}
+.is-roadmap-diff {
+    align-self: flex-start;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+}
+.is-roadmap-title {
+    font-weight: 600;
+}
+.is-roadmap-unlock {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+}
+@media (max-width: 50rem) {
+    .is-roadmap {
+        flex-direction: column;
+    }
+    .is-roadmap li:not(:last-child)::after {
+        top: auto;
+        bottom: -0.5rem;
+        left: 1.5rem;
+        right: auto;
+        width: 2px;
+        height: 0.5rem;
+    }
+}
+
+/* Tables: full width, readable */
+.is-tracker table {
+    display: table;
+    width: 100%;
+}
+.is-tracker th {
+    background: var(--sl-color-gray-6);
+}
+
+/* Centered figure with caption: replaces the inline flex-div wrappers */
+.is-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+.is-figure img {
+    max-width: 100%;
+    border-radius: 0.5rem;
+}
+.is-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    text-align: center;
+}
+
+/* Placeholder box shown where an image still needs to go */
+.is-figure-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 10rem;
+    margin: 1.5rem 0;
+    border: 2px dashed var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Map annotation legend: keep one colour key across all map images */
+.is-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin: 0.5rem 0 1.5rem;
+    font-size: var(--sl-text-sm);
+}
+.is-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.is-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+.is-dot-deploy { background: #3b82f6; }
+.is-dot-danger { background: #ef4444; }
+.is-dot-path   { background: #f59e0b; }
+.is-dot-boss   { background: #a855f7; }
+
+/* Guide cards (the site-wide .card-grid styles are for home-page banners and hide titles) */
+.is-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.is-card {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--sl-color-gray-7, var(--sl-color-black));
+}
+.is-card-grid > .is-card { margin-top: 0; }
+.is-node-head > * { margin-top: 0; }
+.is-card > * { margin-top: 0; }
+.is-card > * + * { margin-top: 0.75rem; }
+.is-card-title {
+    display: block;
+    font-weight: 700;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+}
+.is-node-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.is-node-head img {
+    width: 3.5rem;
+    height: auto;
+    margin: 0;
 }

@@ -1,0 +1,488 @@
+---
+title: IS7 Progression Guide
+description: Finish Mechanist's progression in IS7, clear Ending 1, and unlock Endings 2 and 3.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import nodeExit from '../../../assets/is7-black-flow/node-exit.webp';
+import nodeExitYellow from '../../../assets/is7-black-flow/node-exit-yellow.webp';
+import nodeMechanistShop from '../../../assets/is7-black-flow/node-mechanist-shop.webp';
+import nodeBirdview from '../../../assets/is7-black-flow/node-birdview-point.webp';
+import nodeResidentHq from '../../../assets/is7-black-flow/node-resident-hq.webp';
+import nodeEmergencyAid from '../../../assets/is7-black-flow/node-emergency-aid.webp';
+import enemyRat from '../../../assets/is7-black-flow/enemy-rat.webp';
+import enemyElephant from '../../../assets/is7-black-flow/enemy-elephant.webp';
+import ending1Boss from '../../../assets/is7-black-flow/ending1-boss.webp';
+import ending1Phantom from '../../../assets/is7-black-flow/ending1-phantom.webp';
+
+<div class="back-button-container">
+  <a href="/is7-black-flow/overview/" class="back-button">
+    <span class="back-arrow">←</span>
+    <span class="back-text">Back to IS7 Overview</span>
+  </a>
+</div>
+
+---
+
+Welcome to the IS7 Progression Guide for **The Black Flow of the Drowning Seekers**. This guide is for players who want to finish Mechanist's progression and get to the point where they can farm D10, the most efficient difficulty for the reward track. It also includes a full Ending 1 guide and explains how to unlock Endings 2 and 3.
+
+<Aside type="caution" title="Work in progress">
+The Ending 2 and Ending 3 sections are still being written. For now, they only cover how to unlock each ending. This guide will be updated with actual clear videos.
+</Aside>
+
+## Roadmap
+
+Click a section to jump to it.
+
+<ol class="is-roadmap">
+  <li>
+    <a href="#preparation">
+      <span class="is-roadmap-diff">Start</span>
+      <span class="is-roadmap-title">Preparation</span>
+      <span class="is-roadmap-unlock">Tree, starters and map basics</span>
+    </a>
+  </li>
+  <li>
+    <a href="#key-mechanist-progression">
+      <span class="is-roadmap-diff">Any–D7</span>
+      <span class="is-roadmap-title">Mechanist Missions</span>
+      <span class="is-roadmap-unlock">What to go out of your way for</span>
+    </a>
+  </li>
+  <li>
+    <a href="#ending-1">
+      <span class="is-roadmap-diff">ED1</span>
+      <span class="is-roadmap-title">Ending 1</span>
+      <span class="is-roadmap-unlock">Full stage and boss guide</span>
+    </a>
+  </li>
+  <li>
+    <a href="#ending-2">
+      <span class="is-roadmap-diff">ED2</span>
+      <span class="is-roadmap-title">Ending 2</span>
+      <span class="is-roadmap-unlock">How to unlock it</span>
+    </a>
+  </li>
+  <li>
+    <a href="#ending-3">
+      <span class="is-roadmap-diff">ED3</span>
+      <span class="is-roadmap-title">Ending 3</span>
+      <span class="is-roadmap-unlock">How to unlock it</span>
+    </a>
+  </li>
+</ol>
+
+---
+
+## Preparation
+
+### Progression Tree
+
+Before your first serious run, spend your tree points along the two paths circled below:
+
+<figure class="is-figure">
+![IS7 progression tree with two paths circled: path 1 along the bottom, path 2 along the top.](../../../assets/is7-black-flow/progression-tree.webp)
+<figcaption>Path 1 unlocks Scout and selling in shops. Path 2 unlocks Wander into Wonderland and shop refreshes.</figcaption>
+</figure>
+
+<Steps>
+
+1. **Path 1:** unlock Scout and the ability to sell items in shops.
+
+2. **Path 2:** go up to unlock the Wander into Wonderland node and the ability to refresh shops.
+
+3. **Theme squads:** keep going right and unlock the four theme squads:
+   - Multilateral Trade (shop squad)
+   - Civilization (Practopia squad)
+   - Pioneer (free artifact)
+   - Geological Survey
+
+</Steps>
+
+### Special Mission Tape
+
+If you fail a run on D3 or below, you get the **Special Mission Tape**. It gives your allied units +40% ATK, HP and DEF, and gives you +20% EXP gain.
+
+<figure class="is-figure">
+![The Special Mission Tape relic.](../../../assets/is7-black-flow/mission-tape.webp)
+</figure>
+
+<Aside type="tip" title="Get the tape on purpose">
+Start a throwaway run, pick your starting vouchers, then abandon it. Abandoning after the vouchers counts as a real loss, so you start your next run with the tape.
+</Aside>
+
+### Squad and Starters
+
+IS7 has a lot of good starting options. For your first run, we recommend:
+
+- **Squad:** Support Squad, for +20 ingots and +2 Hope.
+- **Starters:** Myrtle, Deepcolor and Wang.
+- **Alternative starters:** Gummy, Click and Wiš'adel (the good old IS5 trio).
+
+<figure class="is-figure">
+![Initial recruitment screen with Myrtle, Deepcolor and Wang.](../../../assets/is7-black-flow/starter-wang.webp)
+<figcaption>Main start: Myrtle, Deepcolor and Wang.</figcaption>
+</figure>
+
+<figure class="is-figure">
+![Initial recruitment screen with Gummy, Click and Wiš'adel.](../../../assets/is7-black-flow/starter-squad.webp)
+<figcaption>Alternative start: Gummy, Click and Wiš'adel.</figcaption>
+</figure>
+
+### Reading the Map
+
+Like IS6's Wonderland, each IS7 floor is a grid you move across one node at a time. The twist is that **artifacts change how you can move**. The layout changes every run; here is an example:
+
+<figure class="is-figure">
+![Example IS7 floor map.](../../../assets/is7-black-flow/map-example.webp)
+<figcaption>The big green icon (top right) is the Exit. The number in the top-right corner (6 here) is how many steps you have left.</figcaption>
+</figure>
+
+- **Exit:** the usual way to the next floor. Leaving through it also gives you an artifact for moving on the next floor.
+- **Steps:** each move costs a step. When you run out, the **Hunt** starts.
+- **Hunt:** a series of dangerous fights with no good rewards. It also gives you 1 fewer step on the next floor, and you miss the Exit's artifact. Avoid it.
+
+<Aside type="caution" title="Count your steps">
+With 1 step left, your next move must be onto the Exit. Any other node uses your last step, and the Hunt starts once you clear it.
+</Aside>
+
+As a general rule, avoid empty steps: try to land on a node with something on it every time you move. It depends on the map, but it's a good default.
+
+### Item Types
+
+Besides normal relics, your inventory holds three IS7-specific item types:
+
+<div class="is-tracker">
+
+| Item | What it does |
+| ---- | ------------ |
+| **Artifacts** | Give you more ways to move across the map. |
+| **Natives** | Do nothing on their own, but their value grows with certain actions. Sell them in a shop for ingots. |
+| **Conceptuals** | Used together with artifacts; give you resources when you move with them. |
+
+</div>
+
+## Types of Node
+
+On top of the usual IS nodes, IS7 adds these:
+
+<div class="is-card-grid">
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeExit} alt="Green Exit node icon." width={96} densities={[1, 2]} />
+      <span class="is-card-title">Exit</span>
+    </div>
+
+Takes you to the next floor and gives you an artifact for moving. The most common way to leave a floor.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeExitYellow} alt="Yellow Exit node icon." width={96} densities={[1, 2]} />
+      <span class="is-card-title">Yellow Exit</span>
+    </div>
+
+Like a normal Exit, but your remaining steps carry over to the next floor. Usually better than a green Exit.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeMechanistShop} alt="Obscure Trader node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Obscure Trader</span>
+    </div>
+
+Mechanist's shop. Unlike the Rogue Trader, it sells artifacts, Natives and Conceptuals for ingots. It's also where you use **Seeds**, which become either a buff for your next run or items for the current one.
+
+**Priority:** visit early; it's usually your first goal on a new run.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeBirdview} alt="Birdview Point node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Birdview Point</span>
+    </div>
+
+Doesn't cost a step to enter, and reveals the nodes around it.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeResidentHq} alt="'Resident' Stronghold node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">'Resident' Stronghold</span>
+    </div>
+
+An Emergency combat with a fixed stage: F1–2 share one map and F3–6 share another. It pays better than a normal Emergency combat on average, because the stage has a chest you can open for 50 DP for a random item.
+
+While the Stronghold is on the map, 'Residents' roam the floor. Each step you take, they move, and the node they occupy becomes a fixed regular combat, **Roaming 'Resident'**. They can't enter nodes you can visit more than once, like shops, so the nodes they avoid can hint at where the shops are.
+
+'Residents' only appear on D4+.
+
+  </div>
+  <div class="is-card is-node">
+    <div class="is-node-head">
+      <Image src={nodeEmergencyAid} alt="Emergency Aid node icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Emergency Aid</span>
+    </div>
+
+Spend ingots to recruit single-use operators. Great for newer players without a strong roster, since you can bring several 6★s into the ending. Average otherwise.
+
+  </div>
+</div>
+
+## Why Mechanist?
+
+Mechanist is the best operator in IS7, and no one else comes close. He's worth bringing for what he does both on the map and in combat.
+
+### Value Outside Combat
+
+A fully upgraded Mechanist costs only **3 Hope** to recruit, or 2 if you start with him. In return, you get:
+
+- **+2 inventory size** as soon as you recruit him. Inventory space is one of the hardest things to get during a run, and more of it lets you carry extra Natives and artifacts to snowball early.
+- **A Structural Principle item** when he reaches Elite 2. It's a teleport with 3 uses that can take you anywhere on the map. Use it to snowball early, or to reach high-value nodes late in the run.
+
+### In Combat
+
+Mechanist's summon is also called **Structural Principle**, and it's what makes him so hard to break through:
+
+- **Barrier on deploy:** the summon starts with a barrier. The hit that breaks the barrier is absorbed completely, no matter how much damage it deals. In practice, the summon counts hits instead of damage.
+- **Barrier regen (module stage 3):** after 5 seconds without taking damage, the summon gains a barrier worth 4% of its max HP every second. Hits absorbed by the barrier don't interrupt this, so an enemy that attacks less than once per second can get stuck hitting the summon forever.
+- **More barriers from S2:** while the skill is active, a broken barrier is replaced at the cost of 1 ammo. The new barrier absorbs excess damage too.
+
+All of this makes the summon excellent at holding slow-hitting enemies.
+
+### Which Skill to Use
+
+- **S2 (default):** it lasts a long time and fits almost every stage.
+- **S3 (burst):** turns Mechanist and his summon into hard hitters. It's less flexible than S2, but it has its moments, such as Face-off.
+
+He's worth building outside IS7 too: he's a very tanky Defender that new players can get and max out for free.
+
+## Key Mechanist Progression
+
+Most of Mechanist's training missions happen naturally as you play. These are the ones you have to go out of your way for:
+
+<div class="is-tracker">
+
+| Mission | Min. difficulty | Notes |
+| ------- | :-------------: | ----- |
+| Sell 10 Parts in any shop (total) | Any | Easy to forget when speedrunning. Sell your Parts! |
+| Clear 3 Emergency Aid nodes | Any | Good for weaker rosters anyway. |
+| Explore 1 Roaming 'Resident' node, then 5 | D4+ | The regular combat on a node a 'Resident' has occupied. Poor rewards, but chase them for the missions. |
+| Explore 1 'Resident' Stronghold | D4+ | The Emergency combat itself, not the Roaming 'Resident' fights. |
+| Explore 1 Face-off | D3+ | Take the middle fight. |
+| Explore 1 Wander into Wonderland | D4+ | Unlock it in the progression tree first (Path 2). |
+| Clear an Emergency combat with Mechanist recruited | D4+ | |
+
+</div>
+
+You also need to **clear any ending with each theme squad**, at or above its difficulty. All four can be done on D7.
+
+<div class="is-tracker">
+
+| Squad | Min. difficulty |
+| ----- | :-------------: |
+| Multilateral Trade | D4 |
+| Civilization | D5 |
+| Pioneer | D6 |
+| Geological Survey | D7 |
+
+</div>
+
+## Draft
+
+You have a lot of freedom in who you draft, so treat this list as a starting point rather than the only answer. These picks work for any ending.
+
+<figure class="is-figure">
+![General draft list by class: Vanguard, Guard, Defender, Sniper, Caster, Medic, Supporter and Specialist.](../../../assets/is7-black-flow/draft-general.webp)
+</figure>
+
+Don't have anyone on this list? A borrowed Wang or Wiš'adel is enough to finish the Mechanist missions you need.
+
+## General Strategy
+
+<Steps>
+
+1. **Early game: Obscure Trader first.**
+   Find the Obscure Trader and fill your inventory. Prioritize artifacts that give you more ways to move, but keep some Natives so they can grow in value. Don't spend too many ingots at the F1 Rogue Trader, so you can afford the Obscure Trader.
+
+2. **Mid game: hunt high-value nodes.**
+   After that, you can path however you like. Good targets: 'Resident' Strongholds, Face-off (take the middle fight), Obscure Trader, Wander into Wonderland, Encounter (F3+) and Emergency combats. Your Natives build value along the way. Newer players should also visit Emergency Aid nodes more often to pick up stronger operators for the ending; everyone else should still clear a few for the Mechanist mission.
+
+3. **Late game: cash in.**
+   Around the later floors, sell your Natives and spend the ingots on vouchers and relics at a Rogue Trader. Visit the Rogue Trader on F4 or later.
+
+</Steps>
+
+<Aside type="tip" title="Speedrun option">
+With a strong account, you can take extra non-standard combats to build your squad, or skip combat entirely and rush to F5. Ending 1 doesn't need many relics: Wiš'adel or Wang does half the work, and you only need something decent from temporary recruits.
+</Aside>
+
+## Leveling Mechanist with a Weak Roster
+
+If you don't have a good roster yet, you can level Mechanist with short, repeatable runs instead of full clears. You need the fully upgraded **Expert Recruit II** proficiency, which gives you a **Structural Principle** (the 3-use teleport item) when Mechanist reaches Elite 2.
+
+<Steps>
+
+1. **Start a run with an Elite 2 Mechanist.** There are two ways to do this:
+   - **Special Squad:** gives you a free Elite 1 Mechanist. Choose any starting set that includes a Defender voucher and use it to promote him to Elite 2. Your other picks don't matter.
+   - **Tactical Fortification Squad:** lets you start with an Elite 2 Mechanist.
+
+2. **Use the Structural Principle to teleport to the Exit twice,** once on F1 and once on F2, to reach F3.
+
+3. **Quit the run** and start again.
+
+</Steps>
+
+This farms Mechanist EXP and the reward track at the same time.
+
+---
+
+## Ending 1
+
+<figure class="is-figure">
+![Ending 1 map layout.](../../../assets/is7-black-flow/ending1-map.png)
+<figcaption>Ending 1 map.</figcaption>
+</figure>
+
+This is essentially a two-lane map, split by a column of holes. Every enemy that comes out of the upper left eventually walks into a portal and comes out on the right side, so the right side is where you want your main defense.
+
+### Where to Deploy
+
+<figure class="is-figure">
+![Ending 1 grid with Wiš'adel on D11 facing left. The portal entrance is on H1, its exit is on F12, and the holes are on D6 to G6.](../../../assets/is7-black-flow/ending1-placement.webp)
+</figure>
+
+Where your carry (Wiš'adel or Wang) goes depends on who else you have:
+
+- **If they're your only core operator:** F7, facing left, so they can hit the Hound Proto as they spawn.
+- **If other operators can kill the Hound Proto:** D11, facing left, as shown in the image. This is the better spot when you have the help. Wiš'adel can also go one tile to the left, on D10.
+
+Then fill in the rest:
+
+- **F7, facing left:** if your carry isn't here, put any ranged operator on this tile. This is your rat trap (see below).
+- **A Defender with a healer in range:** on the right side, to hold the lane.
+
+### Enemies to Know
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={enemyRat} alt="Rat enemy icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Rats</span>
+    </div>
+
+Most of the enemies on the left side. They try to teleport to your operator on F7 and fall into the holes instead, so that one operator deals with most of them.
+
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={enemyElephant} alt="Elephant enemy icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Elephants</span>
+    </div>
+
+Extremely tanky, but they take more damage the more times they've been hit. Only a block count of 4 or higher can stop them, so they walk straight past standard Defenders.
+
+**Easiest answer:** leak all 3. Keep a healer in range so your Defender survives being trampled.
+
+  </div>
+</div>
+
+### Boss Fight
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending1Boss} alt="Ending 1 boss icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Phase 1: Boss</span>
+    </div>
+
+Spawns in the upper left and keeps teleporting closer to your blue box. It's fairly squishy in this phase, so save your operator skills and burst it down.
+
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending1Phantom} alt="Ending 1 phantom icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Phase 2: Phantoms</span>
+    </div>
+
+The boss summons 3 phantoms, each in a different corner of the map. When you kill one, another teleports into its spot.
+
+**Your goal:** camp one corner and keep killing whatever appears there, so the phantoms come to you.
+
+  </div>
+</div>
+
+<Aside type="caution" title="Give every phantom a target">
+Each phantom needs a unit it can attack, including the ones you aren't camping. Otherwise, they stun all of your operators and allied units for 5 seconds.
+</Aside>
+
+### Final Wave: Hound Proto
+
+Towards the end of the stage, 12 Hound Proto spawn on the left. This is probably the hardest part of the fight: each one is relatively tanky, and they attach to your units to lower their hit chance.
+
+Consider sending some operators to the top side to clear them from a distance before they reach your main defense.
+
+---
+
+## Ending 2
+
+### How to Access Ending 2
+
+There are two Ending 2 relics, and you only need **one** of them to unlock the ending:
+
+<div class="is-tracker">
+
+| Relic from | How to get it |
+| ---------- | ------------- |
+| **Rogue Trader** (Cannot's shop) | Check the shops on early floors. They have a high chance of selling it for just 1 ingot. |
+| **Marked Encounter** | Look for an Encounter node with a special mark. It's always the same event, and it lets you take the relic. |
+
+</div>
+
+<Aside type="caution" title="The relics make your run harder">
+One relic raises your units' DP cost by 3 and the other by 2, for +5 DP with both. You'll feel it most on stages with early pressure.
+</Aside>
+
+Once you have at least one relic, three **Prophecy** nodes spawn on F5. Only one of them leads to the Ending 2 fight:
+
+- **With both relics:** you're always shown the correct node.
+- **With one relic:** you have to guess. If you pick a wrong one, you can pay 50 ingots there to reveal the correct node.
+
+<figure class="is-figure">
+![Ending 2 map layout.](../../../assets/is7-black-flow/ending2-map.png)
+<figcaption>Ending 2 map.</figcaption>
+</figure>
+
+---
+
+## Ending 3
+
+### How to Access Ending 3
+
+<Steps>
+
+1. **Unlock Scout** in your [progression tree](#progression-tree) (Path 1), so that Scout nodes can appear in your runs.
+
+2. **Enter a Scout node** and choose the **second option** to send one of your operators away. You can't use them until the next floor, so don't send someone you need.
+
+3. **Go to the next floor.** The operator comes back with the Ending 3 relic.
+
+</Steps>
+
+<Aside type="caution" title="The relic makes your run harder">
+All enemies gain +20% HP, and all your allied units get -40% HP.
+</Aside>
+
+<figure class="is-figure">
+![Ending 3 map layout.](../../../assets/is7-black-flow/ending3-map.png)
+<figcaption>Ending 3 map.</figcaption>
+</figure>
+
+---
+
+## Conclusion
+
+That's everything you need to get started with IS7. Set up your progression tree, visit the Obscure Trader early, and pick up the out-of-the-way Mechanist missions as you climb. You don't need a perfect roster either: a borrowed Wang or Wiš'adel can carry you through the missions you need.
+
+If you have questions, want to share a clear, or just want to talk about the new theme, join the [IS Central Discord](https://discord.gg/fqRBzQWVfK) and come chat with us in **#is7-general**. Good luck with your runs!
