@@ -34,7 +34,7 @@ Last updated: 2026-12-21
 |---|---|---|---|
 | 精通 | Proficiency | wiki.gg | site: `is7-progression.mdx` |
 | 后备精通 | Expert Backup (also called "Backup proficiency") | wiki.gg / ours | chat |
-| 招募精通 | Expert Recruit (also called "Recruitment proficiency") | wiki.gg / ours | chat |
+| 招募精通 | Expert Recruit (also called "Recruitment proficiency") | wiki.gg / ours | site: `is7-progression.mdx` |
 | 战斗精通 | Expert Fighter (also called "Combat proficiency") | wiki.gg / ours | chat |
 | 特勤分队 | Special Squad (special ops squad) | wiki.gg / ours | site: `is7-progression.mdx` |
 | 临时助力 / 临时招募 | temporary assist / temporary recruit | ours | chat |
@@ -46,7 +46,7 @@ Last updated: 2026-12-21
 | 聚类分析 | Cluster Analysis (S1) | wiki.gg | chat |
 | 协防术式 | Co-operative Defense Techniques (S2) | wiki.gg | chat |
 | 工程学十字星 | Star of Engineering (S3) | wiki.gg | chat |
-| 结构性原理 | Structural Principle(s) (talent and summon) | wiki.gg | site: `is7-progression.mdx` |
+| 结构性原理 | Structural Principle(s) (talent, summon, and the teleport item from Expert Recruit) | wiki.gg | site: `is7-progression.mdx` |
 | 生命方程 | The Equation of Life (talent) | wiki.gg | chat |
 | 效果提升 | Effect upgrade | ours | chat |
 | SO-α 专属模组 | SO-α: Mechanist's Specialized Badge | wiki.gg | chat |
@@ -111,3 +111,4 @@ haven't matched the Chinese name yet.
 | ? | Encounter (node) | standard IS term? | site: `is7-progression.mdx` |
 | ? | Prophecy (F5 node, leads to Ending 2) | Cube | site: `is7-progression.mdx` |
 | ? | Hound Proto (enemy, Ending 1 final wave) | Cube | site: `is7-progression.mdx` |
+| ? | Tactical Fortification Squad | Cube | site: `is7-progression.mdx` |
