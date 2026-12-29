@@ -112,3 +112,8 @@ haven't matched the Chinese name yet.
 | ? | Prophecy (F5 node, leads to Ending 2) | Cube | site: `is7-progression.mdx` |
 | ? | Hound Proto (enemy, Ending 1 final wave) | Cube | site: `is7-progression.mdx` |
 | ? | Tactical Fortification Squad | Cube | site: `is7-progression.mdx` |
+| ? | Lorenz, Fluttering Deviant / Aphrissa (Ending 2 boss) | Cube | site: `is7-progression.mdx` |
+| ? | Originium Formula Transformer, OFT (Ending 2 boss) | Cube | site: `is7-progression.mdx` |
+| ? | Originium Formula Module, OFM (Ending 2 device) | Cube | site: `is7-progression.mdx` |
+| ? | Quadrant Lock (Aphrissa skill) | Cube | site: `is7-progression.mdx` |
+| ? | Assault Power Armor (Ending 2 enemy) | Cube | site: `is7-progression.mdx` |
