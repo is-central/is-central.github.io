@@ -1,6 +1,6 @@
 ---
 title: IS7 Progression Guide
-description: Finish Mechanist's progression in IS7, clear Ending 1, and unlock Endings 2 and 3.
+description: Finish Mechanist's progression in IS7, clear Endings 1 and 2, and unlock Ending 3.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -15,6 +15,18 @@ import enemyRat from '../../../assets/is7-black-flow/enemy-rat.webp';
 import enemyElephant from '../../../assets/is7-black-flow/enemy-elephant.webp';
 import ending1Boss from '../../../assets/is7-black-flow/ending1-boss.webp';
 import ending1Phantom from '../../../assets/is7-black-flow/ending1-phantom.webp';
+import enemyPowerArmor from '../../../assets/is7-black-flow/enemy-assault-power-armor.webp';
+import ending2Spawn from '../../../assets/is7-black-flow/ending2-boss-spawn.webp';
+import ending2Aphrissa from '../../../assets/is7-black-flow/ending2-aphrissa.webp';
+import ending2Oft from '../../../assets/is7-black-flow/ending2-oft.webp';
+import ending2Weight from '../../../assets/is7-black-flow/ending2-aphrissa-weight.webp';
+import opShaw from '../../../assets/is7-black-flow/op-shaw.webp';
+import opRope from '../../../assets/is7-black-flow/op-rope.webp';
+import opSwire from '../../../assets/is7-black-flow/op-swire-the-elegant-wit.webp';
+import opMizuki from '../../../assets/is7-black-flow/op-mizuki.webp';
+import opPramanix from '../../../assets/is7-black-flow/op-pramanix-the-prerita.webp';
+import opKaltsit from '../../../assets/is7-black-flow/op-kaltsit-esperanta.webp';
+import opAmiya from '../../../assets/is7-black-flow/op-amiya-medic-skin.webp';
 
 <div class="back-button-container">
   <a href="/is7-black-flow/overview/" class="back-button">
@@ -25,10 +37,10 @@ import ending1Phantom from '../../../assets/is7-black-flow/ending1-phantom.webp'
 
 ---
 
-Welcome to the IS7 Progression Guide for **The Black Flow of the Drowning Seekers**. This guide is for players who want to finish Mechanist's progression and get to the point where they can farm D10, the most efficient difficulty for the reward track. It also includes a full Ending 1 guide and explains how to unlock Endings 2 and 3.
+Welcome to the IS7 Progression Guide for **The Black Flow of the Drowning Seekers**. This guide is for players who want to finish Mechanist's progression and get to the point where they can farm D10, the most efficient difficulty for the reward track. It also includes full guides for Endings 1 and 2, and explains how to unlock Ending 3.
 
 <Aside type="caution" title="Work in progress">
-The Ending 2 and Ending 3 sections are still being written. For now, they only cover how to unlock each ending. This guide will be updated with actual clear videos.
+The Ending 3 section is still being written. For now, it only covers how to unlock the ending. This guide will be updated with actual clear videos.
 </Aside>
 
 ## Roadmap
@@ -61,7 +73,7 @@ Click a section to jump to it.
     <a href="#ending-2">
       <span class="is-roadmap-diff">ED2</span>
       <span class="is-roadmap-title">Ending 2</span>
-      <span class="is-roadmap-unlock">How to unlock it</span>
+      <span class="is-roadmap-unlock">How to unlock and beat it</span>
     </a>
   </li>
   <li>
@@ -449,9 +461,180 @@ Once you have at least one relic, three **Prophecy** nodes spawn on F5. Only one
 - **With both relics:** you're always shown the correct node.
 - **With one relic:** you have to guess. If you pick a wrong one, you can pay 50 ingots there to reveal the correct node.
 
+### Ending 2 Overview
+
+Ending 2 is a very gimmicky stage. Brute-forcing it is hard, especially on higher difficulties, but playing around its mechanics makes it much easier.
+
 <figure class="is-figure">
 ![Ending 2 map layout.](../../../assets/is7-black-flow/ending2-map.png)
 <figcaption>Ending 2 map.</figcaption>
+</figure>
+
+Enemies converge into one lane through the middle and bottom-right portals. Once they come out in the upper right, you only have **3 tiles** left to stop them. Hold either the **upper right** or the **middle**, so all of your laneholders can work in one place.
+
+Only two regular enemies are a real threat, and if you've made it this far, they usually won't cause much trouble:
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={enemyPowerArmor} alt="Assault Power Armor enemy icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Assault Power Armor</span>
+    </div>
+
+Dangerous because of its ranged attacks.
+
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending2Spawn} alt="Boss spawn enemy icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Boss Spawns</span>
+    </div>
+
+Explode for true damage when they die.
+
+  </div>
+</div>
+
+### The Two Bosses
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending2Aphrissa} alt="Lorenz, Fluttering Deviant boss icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Lorenz, Fluttering Deviant (Aphrissa)</span>
+    </div>
+
+Walks the lane and permanently disables tiles. When defeated, she becomes invulnerable for a while, then revives. She can do this endlessly until OFT dies.
+
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={ending2Oft} alt="Originium Formula Transformer boss icon." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Originium Formula Transformer (OFT)</span>
+    </div>
+
+The one you need to kill to win. It's invulnerable while Aphrissa is up, so you can only damage it while she's reviving.
+
+It takes 70% less physical and Arts damage from the left or right, but only 30% less otherwise. **Always hit it from the bottom.**
+
+  </div>
+</div>
+
+That gives the fight a simple loop:
+
+<Steps>
+
+1. **Defeat Aphrissa.** She starts reviving, and OFT loses its invulnerability.
+
+2. **Damage OFT.** It summons 3 Originium Formula Modules each time. Keep them alive to deal heavy damage to it.
+
+3. **Aphrissa revives.** OFT becomes invulnerable again, and the loop restarts.
+
+</Steps>
+
+OFT's damage reduction makes it hard to burst down, so **play to stall, not to rush**. Hold Aphrissa safely, and only defeat her once your skills are ready for the OFT phase.
+
+### Keep the Modules Alive
+
+Originium Formula Modules (OFMs) lose HP faster and faster over time. What happens next depends on your healing:
+
+- **If a module dies:** it deals huge AoE damage to your units.
+- **If it survives for 25 seconds:** it explodes and deals true damage to OFT equal to 8% of its max HP.
+
+Saving all 3 takes off about a quarter of OFT's HP each loop, so around four good loops can win the fight.
+
+The modules always spawn in the same rotation: **right, left, middle**, then right again. Retreat some of your healers early so you can redeploy them at the next location.
+
+<div class="is-figure-row">
+  <figure class="is-figure">
+  ![First module location, with three modules on the right side of the map.](../../../assets/is7-black-flow/ending2-ofm-right.webp)
+  <figcaption>1. Right</figcaption>
+  </figure>
+  <figure class="is-figure">
+  ![Second module location, with three modules on the left side of the map.](../../../assets/is7-black-flow/ending2-ofm-left.webp)
+  <figcaption>2. Left</figcaption>
+  </figure>
+  <figure class="is-figure">
+  ![Third module location, with three modules along the bottom middle of the map.](../../../assets/is7-black-flow/ending2-ofm-middle.webp)
+  <figcaption>3. Middle</figcaption>
+  </figure>
+</div>
+
+### Healers for the Modules
+
+Bring **AoE or multi-target healers**, so you can keep all 3 modules alive at once. Two are especially good here:
+
+<div class="is-card-grid">
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={opKaltsit} alt="Kal'tsit Esperanta portrait." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Kal'tsit Esperanta</span>
+    </div>
+
+Probably the best healer for this job. Her **S3** gives an insane amount of healing over a long duration, and she can fly to the next set of modules when they move.
+
+  </div>
+  <div class="is-card">
+    <div class="is-node-head">
+      <Image src={opAmiya} alt="Amiya (Medic) portrait, wearing her Solo Around The World skin." width={64} densities={[1, 2]} />
+      <span class="is-card-title">Amiya (Medic)</span>
+    </div>
+
+Her **S1** gives all 3 modules a powerful regen, which takes pressure off your other healers. She isn't enough on her own, so pair her with someone else.
+
+*If you don't have this skin, you're behind.*
+
+  </div>
+</div>
+
+### Stop the Tile Ban
+
+Aphrissa's most annoying skill is **Quadrant Lock**, which makes nearby tiles **permanently undeployable**. If she uses it in the upper right, you may have nowhere left to deploy, and that usually ends the run. Fighting her somewhere else avoids that, but takes more operators.
+
+The answer is her weight, which is only **3**. Any shifter can push or pull her to cancel the skill while she's channeling it.
+
+<figure class="is-figure">
+<Image src={ending2Weight} alt="Aphrissa's enemy info, showing a weight of 3." width={180} densities={[1, 2]} />
+</figure>
+
+Common options:
+
+<div class="is-op-row">
+  <div><Image src={opShaw} alt="" width={76} densities={[1, 2]} /><span>Shaw</span></div>
+  <div><Image src={opRope} alt="" width={76} densities={[1, 2]} /><span>Rope</span></div>
+  <div><Image src={opSwire} alt="" width={76} densities={[1, 2]} /><span>Swire the Elegant Wit</span></div>
+  <div><Image src={opMizuki} alt="" width={76} densities={[1, 2]} /><span>Mizuki</span></div>
+  <div><Image src={opPramanix} alt="" width={76} densities={[1, 2]} /><span>Pramanix the Prerita</span></div>
+</div>
+
+Even a simple setup like this one cancels the skill without your shifter taking damage:
+
+<figure class="is-figure">
+![Ending 2 grid with Shaw on B8 facing left behind a blocker on B7, and another unit on H10 facing right.](../../../assets/is7-black-flow/ending2-placement.webp)
+<figcaption>Shaw on B8, facing left, with a blocker in front of her on B7.</figcaption>
+</figure>
+
+<Aside type="tip" title="How to time it">
+Use your shifter's skill **the moment the tiles glow blue**. Quadrant Lock comes about every 30 seconds, so make sure the skill is ready each time (for example, Shaw's costs 20 SP at E1 skill level 7). Be extra careful right after Aphrissa revives, because it's usually the first thing she does.
+</Aside>
+
+**Notes on specific operators**
+
+- **Swire the Elegant Wit:** can stall Aphrissa forever in the bottom lane. Launch her back with S3 whenever she walks into range.
+- **Mizuki:** needs ASPD to cancel reliably, but can stall long enough for four loops even without it. If you miss a cancel, retreat him, let Aphrissa walk a little further, and block her again at the next deployable tile.
+- **No shifter?** Bind her in place instead. Tragodia's S1 works well with ASPD or SP-refund relics.
+
+### Speed Up the Kill
+
+Any DPS can help during the OFT phase, as long as they hit it from the bottom. Two stand out:
+
+- **Ch'en the Dawnstreak:** place her on the middle tile, facing up. Her dragon flies into OFT's pit and deals heavy damage.
+- **Gnosis:** the Fragile from his IS module increases the true damage OFT takes, so the modules hit harder. The relic **Civilight Eterna** does the same.
+
+### Recommended Operators
+
+<figure class="is-figure">
+![Recommended Ending 2 operators. Healers: Kal'tsit Esperanta, Amiya (Medic), Haruka, Silence, Ptilopsis and Nightingale. Stallers: Tragodia, Swire the Elegant Wit, Mizuki, Pramanix the Prerita, Shaw and Rope. Damage dealers: Gnosis and Ch'en the Dawnstreak.](../../../assets/is7-black-flow/ending2-operators.webp)
 </figure>
 
 ---
